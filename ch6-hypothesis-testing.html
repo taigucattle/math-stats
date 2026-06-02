@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第6章 - 假设检验 | 数理统计教程</title>
+<link rel="stylesheet" href="css/style.css">
+<script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};</script>
+<script id="MathJax-script" async src="js/mathjax/tex-mml-chtml.js"></script>
+</head>
+<body>
+<aside class="sidebar">
+    <div class="sidebar-header"><h1>📊 数理统计</h1><div class="subtitle">Mathematical Statistics</div></div>
+    <nav class="sidebar-nav">
+        <div class="nav-section"><div class="nav-section-title">概览</div>
+            <a href="index.html" class="nav-link"><span class="icon">🏠</span> 学习中心</a>
+            <a href="formulas.html" class="nav-link"><span class="icon">📐</span> 公式速查</a>
+            <a href="test-selection.html" class="nav-link"><span class="icon">🗺️</span> 检验选择指南</a>
+        </div>
+        <div class="nav-section"><div class="nav-section-title">章节</div>
+            <a href="ch6-hypothesis-testing.html" class="nav-link active"><span class="icon">6️⃣</span> 假设检验基础</a>
+            <a href="ch7-normal-inference.html" class="nav-link"><span class="icon">7️⃣</span> 正态分布推断</a>
+            <a href="ch9-two-sample.html" class="nav-link"><span class="icon">9️⃣</span> 双样本推断</a>
+            <a href="ch10-goodness-of-fit.html" class="nav-link"><span class="icon">🔟</span> 拟合优度检验</a>
+            <a href="ch11-regression.html" class="nav-link"><span class="icon">📈</span> 回归分析</a>
+            <a href="ch12-anova.html" class="nav-link"><span class="icon">📊</span> 方差分析</a>
+        </div>
+    </nav>
+</aside>
+<main class="main-content">
+<div class="content-header"><h1>6️⃣ 第6章：假设检验</h1><div class="meta">从数据到决策——统计推断的第二大分支</div></div>
+
+<div class="objective-bar"><h3>🎯 学完本章，你将能够：</h3><ul>
+<li>理解假设检验的逻辑：为什么需要"检验"而不能直接"看数据"</li>
+<li>掌握Z检验（方差已知）的完整五步流程</li>
+<li>正确理解P值——统计推断中最重要的概念</li>
+<li>区分Type I/II错误，理解Power的影响因素</li>
+<li>了解广义似然比检验(GTRT)作为统一理论框架</li>
+</ul></div>
+
+<div class="section"><h2>6.1 从数据到决策：为什么需要假设检验？</h2>
+
+<div class="motivation-box"><div class="mot-title">🚗 一个真实的问题</div>
+<p>一家汽车公司研发了新型燃油添加剂。他们让<strong>30辆车</strong>使用新添加剂横穿美国，测得平均里程 <strong>ȳ = 26.3 mpg</strong>。已知没有添加剂时，这些车平均 <strong>25.0 mpg</strong>，标准差 <strong>σ = 2.4 mpg</strong>（假设已知）。</p>
+<p><strong>问题：</strong>添加剂真的有效吗？还是26.3仅仅是随机波动——即使添加剂完全无效，30辆车碰巧跑出了高一点的数字？</p></div>
+
+<div class="intuition-box"><div class="int-title">💡 核心困境：你永远无法100%确定</div>
+<p>即使添加剂完全无效（μ=25.0），30辆车抽样的随机波动也可能让你看到25.5、26.0、甚至26.3。统计学的任务不是消除不确定性，而是<strong>量化不确定性</strong>——计算"26.3这个结果，仅仅由随机波动产生的概率有多大？"</p></div>
+
+<p>假设检验的核心框架：把问题形式化为<strong>两个对立的陈述</strong>。</p>
+
+<div class="def-box"><div class="def-title">📖 原假设 H₀ (Null Hypothesis)——被保护的一方</div>
+<p><strong>$H_0: \mu = 25.0$</strong> —— "添加剂无效，真实均值还是25.0"</p>
+<p>类比法庭上的<strong>"无罪推定"</strong>——除非有强有力的证据，我们不会放弃H₀。</p></div>
+
+<div class="def-box"><div class="def-title">📖 备择假设 H₁ (Alternative)——我们想证明的主张</div>
+<p><strong>$H_1: \mu > 25.0$</strong> —— "添加剂有效，真实均值大于25.0"</p>
+<p>三种形式：<strong>右侧</strong>($H_1: \mu > \mu_0$)、<strong>左侧</strong>($H_1: \mu < \mu_0$)、<strong>双侧</strong>($H_1: \mu \neq \mu_0$)。选择哪种取决于研究问题——我们只关心添加剂"提高"里程，所以用右侧。</p></div>
+
+<div class="selfcheck-box"><div class="sc-question" onclick="this.nextElementSibling.classList.toggle('show')">🤔 停下来想一想：为什么我们"保护"H₀，而不是平等对待两个假设？</div>
+<div class="sc-answer"><p>因为"证明某事物存在"比"证明它不存在"需要更强的证据。法庭上冤枉无辜者(Type I error)比放过罪犯(Type II error)更严重。统计学中通过设定小的α（如0.05）来<strong>保护H₀不被轻易拒绝</strong>。</p></div></div>
+</div>
+
+<div class="narrative-transition">有了H₀和H₁，下一步是找到一个"尺子"来衡量数据偏离H₀的程度。</div>
+
+<div class="section"><h2>6.2 Z检验：用"标准误"做尺子</h2>
+
+<div class="intuition-box"><div class="int-title">💡 直觉</div>
+<p>朋友说他身高180cm，你量出181cm——差1cm，你不会怀疑。但如果你量出195cm——差了15cm——你会怀疑他虚报。统计学做同样的事：用<strong>标准误(Standard Error)</strong>作为"尺子"，衡量Ȳ离μ₀有多远。</p></div>
+
+<h3>推导：从样本均值到Z统计量</h3>
+<p>假设30辆车的里程 $Y_i \sim N(\mu, \sigma^2)$ 独立，σ=2.4已知。样本均值的分布：</p>
+<div class="formula-box">$$\bar{Y} \sim N\left(\mu, \frac{\sigma^2}{n}\right) = N(\mu, 0.438^2)$$</div>
+<p>在H₀为真（μ=25.0）时，$\bar{Y} \sim N(25.0, 0.438^2)$。标准化：</p>
+<div class="formula-box">$$Z = \frac{\bar{Y} - \mu_0}{\sigma / \sqrt{n}} = \frac{\bar{Y} - 25.0}{2.4 / \sqrt{30}} \sim N(0, 1)$$</div>
+
+<div class="key-insight"><div class="ki-label">🔑 关键洞察</div><div class="ki-text">Z统计量告诉你：样本均值离原假设值"多少个标准误"。|Z|越大 → H₀越可疑。Z=1表示差1个标准误（正常波动），Z=3表示差3个标准误（极其罕见）。</div></div>
+
+<div class="derivation-box"><button class="derivation-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')">📐 点击展开：为什么Z ~ N(0,1)？<span class="arrow">▶</span></button>
+<div class="derivation-content"><p>当H₀为真（μ=μ₀）：$E[Z] = E[\frac{\bar{Y}-\mu_0}{\sigma/\sqrt{n}}] = \frac{\mu_0-\mu_0}{\sigma/\sqrt{n}} = 0$；$Var(Z) = \frac{Var(\bar{Y})}{\sigma^2/n} = 1$。正态分布的线性变换仍是正态，所以 $Z \sim N(0,1)$。</p></div></div>
+
+<h3>假设检验五步法（所有检验的通用框架）</h3>
+<div class="concept-flow">
+<div class="concept-step"><h4>Step 1: 确定参数和假设</h4><p>参数是μ。$H_0: \mu = 25.0$ vs $H_1: \mu > 25.0$（右侧，只关心是否提高）</p></div>
+<div class="concept-step"><h4>Step 2: 选择检验统计量及其零分布</h4><p>$T = (\bar{Y} - 25.0) / (2.4/\sqrt{30}) \sim N(0,1)$ 在H₀下</p></div>
+<div class="concept-step"><h4>Step 3: 计算观测值</h4><p>$z = (26.3-25.0)/(2.4/\sqrt{30}) = 1.3/0.438 = 2.97$</p></div>
+<div class="concept-step"><h4>Step 4: 拒绝域或P值</h4><p>拒绝域（α=0.05右侧）: $z \geq 1.645$。P值 = $P(Z > 2.97) = 0.0015$</p></div>
+<div class="concept-step"><h4>Step 5: 结论</h4><p>2.97 > 1.645 且 P=0.0015 < 0.05 → <strong>拒绝H₀</strong>。添加剂确实提高了里程。</p></div>
+</div>
+
+<div class="pitfall-inline"><div class="pit-title">⚠️ 注意：拒绝H₀ ≠ "证明"H₀是错的</div><p>它只意味着：如果H₀为真，观察到这么极端数据的概率只有0.15%——所以我们倾向于不相信H₀。但可能性仍然存在。</p></div>
+
+<h3>决策规则汇总</h3>
+<table class="data-table"><tr><th>H₁方向</th><th>拒绝域(α)</th><th>P值</th><th>常用临界值</th></tr>
+<tr><td>$H_1: \mu > \mu_0$</td><td>$z \geq z_\alpha$</td><td>$P(Z > z)$</td><td>$z_{0.05}=1.645$</td></tr>
+<tr><td>$H_1: \mu < \mu_0$</td><td>$z \leq -z_\alpha$</td><td>$P(Z < z)$</td><td>$z_{0.01}=2.33$</td></tr>
+<tr><td>$H_1: \mu \neq \mu_0$</td><td>$|z| \geq z_{\alpha/2}$</td><td>$2P(Z > |z|)$</td><td>$z_{0.025}=1.96$</td></tr></table>
+
+<div class="example-box"><div class="example-title">🔢 完整例题：SAT新课程评估（双侧检验）</div>
+<p>86名学生使用新课程，ȳ=502，σ=124（已知），全国均分μ₀=494。课程有效果吗？α=0.05。</p>
+<p><strong>思考：</strong>"有效果"可以是正面或负面——所以用双侧。$H_0: \mu=494$ vs $H_1: \mu \neq 494$。</p>
+<p>$z = (502-494)/(124/\sqrt{86}) = 8/13.37 = 0.60$。$|0.60| < 1.96$，<strong>不拒绝H₀</strong>。</p>
+<p>P值 = $2P(Z > 0.60) = 2 \times 0.2743 = \mathbf{0.5486}$。数据与新课程无效的假设完全兼容——8分的差异在124的标准差面前微不足道。</p></div>
+</div>
+
+<div class="narrative-transition">Z检验给出了"拒绝/不拒绝"的二元决策。但P值提供了更丰富的信息——让我们深入理解它。</div>
+
+<div class="section"><h2>6.2.5 P值：统计推断的灵魂</h2>
+
+<div class="motivation-box"><div class="mot-title">🪙 先从硬币说起</div>
+<p>你朋友拿出一枚硬币，抛10次——<strong>全部是正面</strong>。如果硬币公平(p=0.5)，概率=$0.5^{10}=0.00098$——不到千分之一。你会怀疑硬币有问题。</p>
+<p><strong>P值就是这个思路的数学化：</strong>计算"如果H₀为真，看到这么极端（或更极端）的结果的概率"。</p></div>
+
+<div class="def-box"><div class="def-title">📖 P值定义</div>
+<p><strong>P值</strong> = $P(\text{检验统计量} \geq \text{观测值} \mid H_0 \text{为真})$（方向由H₁决定）</p>
+<p>决策：<strong>P值 ≤ α → 拒绝H₀</strong>。P值也是能拒绝H₀的<strong>最小α</strong>。</p></div>
+
+<div class="pitfall-inline"><div class="pit-title">⚠️ 最常见的误解！P值 ≠ H₀为真的概率</div>
+<p>P值 = $P(\text{数据} \mid H_0)$ —— "如果H₀为真，数据的概率"<br>而不是 $P(H_0 \mid \text{数据})$ —— "给定数据，H₀为真的概率"<br>就像"下雨时地面湿的概率" ≠ "地面湿时下雨的概率"（可能是洒水车）。</p></div>
+
+<div class="selfcheck-box"><div class="sc-question" onclick="this.nextElementSibling.classList.toggle('show')">🤔 P=0.049和P=0.051有本质区别吗？</div>
+<div class="sc-answer"><p>没有。α=0.05是Fisher提出的人为约定。0.049和0.051提供的证据强度几乎相同。这就是为什么越来越多科学家呼吁<strong>不要二分"显著/不显著"</strong>，而要报告确切P值并结合效应大小。</p></div></div>
+</div>
+
+<div class="section"><h2>6.3 二项比例检验：H₀: p = p₀</h2>
+
+<div class="motivation-box"><div class="mot-title">🏈 NFL盘口：54% vs 50%是偶然吗？</div>
+<p>124场NFL比赛，67场(54%)热门队赢了盘口。盘口设定方声称各50%概率。差异是随机波动吗？</p></div>
+
+<p>设X~Binomial(n,p)。由CLT，大样本下：</p>
+<div class="formula-box">$$Z = \frac{X-np_0}{\sqrt{np_0(1-p_0)}} = \frac{\hat{p}-p_0}{\sqrt{p_0(1-p_0)/n}} \approx N(0,1)$$</div>
+
+<div class="example-box"><div class="example-title">🔢 完整计算</div>
+<p>n=124, x=67, $\hat{p}=0.54$, p₀=0.50。$H_0: p=0.50$ vs $H_1: p \neq 0.50$。</p>
+<p>$z = \frac{0.54-0.50}{\sqrt{0.50 \times 0.50 / 124}} = \frac{0.04}{0.0449} = 0.89$。$|0.89|<1.96$。</p>
+<p>P值 = $2P(Z>0.89)=0.3734$。如果盘口真的公平，37%的概率随机看到54%或更极端的结果——<strong>不拒绝H₀</strong>。差异可归因于偶然。</p></div>
+</div>
+
+<div class="narrative-transition">任何决策都有可能犯错。接下来我们系统地分析两种错误。</div>
+
+<div class="section"><h2>6.4 两类错误与检验功效</h2>
+
+<div class="motivation-box"><div class="mot-title">⚖️ 法庭类比</div><p>法庭H₀="被告无罪"。两种错误：(1)冤枉无辜者；(2)放过罪犯。统计检验完全一样。</p></div>
+
+<table class="compare-table"><tr><th></th><th>H₀为真（无效）</th><th>H₀为假（有效）</th></tr>
+<tr><td><strong>拒绝H₀</strong></td><td style="color:#e74c3c;">Type I Error · α<br><small>无效却说有效</small></td><td style="color:#27ae60;">✓ 正确 · Power=1-β<br><small>有效且检测到了</small></td></tr>
+<tr><td><strong>不拒绝H₀</strong></td><td style="color:#27ae60;">✓ 正确 · 1-α</td><td style="color:#e74c3c;">Type II Error · β<br><small>有效却没检测到</small></td></tr></table>
+
+<div class="key-insight"><div class="ki-label">🔑 核心权衡</div><div class="ki-text">减小α必然增大β。唯一的双赢方法：<strong>增加样本量n</strong>。</div></div>
+
+<div class="derivation-box"><button class="derivation-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')">📐 点击展开：Type II Error完整计算<span class="arrow">▶</span></button>
+<div class="derivation-content"><p>汽油里程：临界值ȳ*=25.718。若真实μ=25.75（确实有效但效应不大）：</p>
+<p>$\beta = P(\bar{Y} < 25.718 \mid \mu=25.75) = P(Z < \frac{25.718-25.75}{0.438}) = P(Z < -0.07) = \mathbf{0.4721}$</p>
+<p>即使添加剂有效，我们的检验有<strong>47%概率检测不到</strong>！因为真实效应(0.75mpg)太小。</p>
+<p>若真实μ=26.8（大效应）：$\beta = P(Z < -2.47) = \mathbf{0.0068}$——几乎肯定检测到。</p></div></div>
+
+<h3>影响Power的四个因素</h3>
+<table class="data-table"><tr><th>因素</th><th>变化</th><th>Power</th><th>直觉</th></tr>
+<tr><td>α</td><td>↑</td><td>↑</td><td>标准放宽→更容易拒绝</td></tr>
+<tr><td>n</td><td>↑</td><td>↑</td><td>估计更精确→标准误更小</td></tr>
+<tr><td>σ</td><td>↓</td><td>↑</td><td>噪声更少→信号更清晰</td></tr>
+<tr><td>|μ-μ₀|</td><td>↑</td><td>↑</td><td>效应越大→越容易检测</td></tr></table>
+</div>
+
+<div class="section"><h2>6.5 广义似然比检验(GTRT)</h2>
+
+<div class="motivation-box"><div class="mot-title">🎯 核心思想：比较两个"最佳解释"</div>
+<p>似然函数L(θ)衡量在参数θ下观测到数据的"可能性"。GLRT比较：<strong>H₀限制下的最佳θ vs 完全自由的最佳θ。</strong>如果H₀为真，两者差不多好(λ≈1)；如果H₀为假，受限的明显更差(λ≪1)。</p></div>
+
+<div class="formula-box">$$\lambda = \frac{L(\hat{\theta}_0)}{L(\hat{\theta})} = \frac{\max_{\theta \in \omega_0} L(\theta)}{\max_{\theta \in \Omega} L(\theta)} \in [0,1]$$</div>
+
+<div class="thm-box"><div class="thm-title">🌟 Wilks定理</div><p>大样本下当H₀为真：$-2\log\lambda \xrightarrow{d} \chi^2_1$。拒绝H₀如果$-2\log\lambda > \chi^2_{\alpha,1}$。</p></div>
+
+<div class="example-box"><div class="example-title">🔢 GLRT → Z检验</div><p>正态均值检验：代入正态似然函数，$\lambda = \exp(-\frac{n(\bar{y}-\mu_0)^2}{2\sigma^2})$。因此λ≤c等价于$|\bar{y}-\mu_0|/(\sigma/\sqrt{n}) \geq z_{\alpha/2}$——<strong>就是Z检验</strong>！GLRT解释了Z检验为什么合理。</p></div>
+
+<div class="selfcheck-box"><div class="sc-question" onclick="this.nextElementSibling.classList.toggle('show')">🤔 Wilks定理中为什么自由度是1？</div><div class="sc-answer"><p>df = (完全空间维数) - (H₀下空间维数)。H₀: μ=μ₀把1维参数空间压缩为0维→df=1。如果检验两个参数限制，df=2。这是卡方检验df公式的根源！</p></div></div>
+</div>
+
+<div class="chapter-summary"><h2>📋 本章总结</h2>
+<div class="summary-grid">
+<div class="summary-item"><strong>假设检验逻辑</strong><br>基于样本在两对立陈述间决策，控制Type I error α</div>
+<div class="summary-item"><strong>五步法</strong><br>假设→统计量→计算→拒绝域/P值→结论（通用框架）</div>
+<div class="summary-item"><strong>Z检验</strong><br>$Z=(\bar{Y}-\mu_0)/(\sigma/\sqrt{n}) \sim N(0,1)$（σ已知时）</div>
+<div class="summary-item"><strong>P值</strong><br>$P(\text{数据}|H_0) \neq P(H_0|\text{数据})$；能拒绝H₀的最小α</div>
+<div class="summary-item"><strong>二项比例</strong><br>$Z=(X-np_0)/\sqrt{np_0(1-p_0)} \approx N(0,1)$</div>
+<div class="summary-item"><strong>Type I(α)</strong><br>H₀真时拒绝H₀——冤枉好人，由我们控制</div>
+<div class="summary-item"><strong>Type II(β)</strong><br>H₁真时不拒绝H₀——放过坏人，取决于效应大小</div>
+<div class="summary-item"><strong>Power=1-β</strong><br>受α↑、n↑、σ↓、效应↑四个因素影响</div>
+<div class="summary-item"><strong>GLRT</strong><br>$\lambda=L(\hat{\theta}_0)/L(\hat{\theta})$; $-2\log\lambda \xrightarrow{d} \chi^2_1$</div>
+<div class="summary-item"><strong>CI↔HT</strong><br>拒绝H₀(双侧) ⇔ μ₀不在(1-α)CI内</div>
+</div></div>
+
+<p style="text-align:center;margin:40px 0 20px;">
+    <a href="ch7-normal-inference.html" class="btn btn-primary">下一章：第7章 正态分布推断 →</a>
+</p>
+</main>
+<button id="backToTop" class="back-to-top" title="回到顶部">↑</button>
+<script src="js/app.js"></script>
+<div id="chatbot-toggle" class="chatbot-toggle" title="学习助手">💬</div>
+<div id="chatbot-panel" class="chatbot-panel">
+  <div class="chatbot-header"><span>🤖 学习助手</span><button id="chatbot-close">✕</button></div>
+  <div id="chatbot-messages" class="chatbot-messages"></div>
+  <div id="chatbot-suggestions" class="chatbot-suggestions"></div>
+  <div class="chatbot-input-area"><input id="chatbot-input" type="text" placeholder="输入你的问题..." /><button id="chatbot-send">发送</button></div>
+</div>
+<script src="js/chatbot.js"></script>
+</body>
+</html>

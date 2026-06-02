@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>公式速查表 | 数理统计</title>
+<link rel="stylesheet" href="css/style.css">
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [["$", "$"], ["\(", "\)"]],
+    displayMath: [["$$", "$$"], ["\[", "\]"]]
+  },
+  options: {
+    skipHtmlTags: ["script", "noscript", "style", "textarea", "pre"]
+  }
+};
+</script>
+<script id="MathJax-script" async src="js/mathjax/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<aside class="sidebar">
+    <div class="sidebar-header"><h1>📊 数理统计</h1><div class="subtitle">Mathematical Statistics</div></div>
+    <nav class="sidebar-nav">
+        <div class="nav-section"><div class="nav-section-title">概览</div>
+            <a href="index.html" class="nav-link"><span class="icon">🏠</span> 学习中心</a>
+            <a href="formulas.html" class="nav-link active"><span class="icon">📐</span> 公式速查</a>
+            <a href="test-selection.html" class="nav-link"><span class="icon">🗺️</span> 检验选择指南</a>
+        </div>
+        <div class="nav-section"><div class="nav-section-title">章节</div>
+            <a href="ch6-hypothesis-testing.html" class="nav-link"><span class="icon">6️⃣</span> 假设检验基础</a>
+            <a href="ch7-normal-inference.html" class="nav-link"><span class="icon">7️⃣</span> 正态分布推断</a>
+            <a href="ch9-two-sample.html" class="nav-link"><span class="icon">9️⃣</span> 双样本推断</a>
+            <a href="ch10-goodness-of-fit.html" class="nav-link"><span class="icon">🔟</span> 拟合优度检验</a>
+            <a href="ch11-regression.html" class="nav-link"><span class="icon">📈</span> 回归分析</a>
+            <a href="ch12-anova.html" class="nav-link"><span class="icon">📊</span> 方差分析</a>
+        </div>
+    </nav>
+</aside>
+
+<main class="main-content">
+
+<div class="content-header">
+    <h1>📐 公式速查表 (Formula Quick Reference)</h1>
+    <div class="meta">涵盖第6-12章所有关键公式 · 适合考前复习和快速查阅</div>
+</div>
+
+<div class="tabs">
+    <button class="tab-btn active" data-tab="tab-dist">📊 分布公式</button>
+    <button class="tab-btn" data-tab="tab-test">🔬 检验公式</button>
+    <button class="tab-btn" data-tab="tab-ci">📏 置信区间</button>
+    <button class="tab-btn" data-tab="tab-critical">🎯 临界值速记</button>
+</div>
+
+<div class="tab-contents">
+
+<!-- ===== DISTRIBUTIONS ===== -->
+<div class="tab-content active" id="tab-dist">
+    <h2>四大核心分布</h2>
+    <div class="flashcard-grid">
+        <div class="flashcard dist-normal">
+            <h4>标准正态 $N(0,1)$</h4>
+            <div class="formula">$$f(z) = \frac{1}{\sqrt{2\pi}}\, e^{-z^2/2}$$</div>
+            <p><strong>来源：</strong>$Z = (X-\mu)/\sigma$</p>
+            <p><strong>关键分位：</strong>$z_{0.05}=1.64$, $z_{0.025}=1.96$, $z_{0.01}=2.33$</p>
+            <p><strong>用途：</strong>Z检验（$\sigma$已知）</p>
+        </div>
+        <div class="flashcard dist-t">
+            <h4>Student t ($\nu$)</h4>
+            <div class="formula">$$T = \frac{U}{\sqrt{V/\nu}}, \quad U \sim N(0,1), \quad V \sim \chi^2_{\nu}$$</div>
+            <p><strong>性质：</strong>对称、厚尾、$\nu \to \infty$时$\to N(0,1)$</p>
+            <p><strong>$E[T]=0$, $\mathrm{Var}(T)=\nu/(\nu-2)$（$\nu>2$）</strong></p>
+            <p><strong>用途：</strong>T检验（$\sigma$未知）、回归系数检验</p>
+        </div>
+        <div class="flashcard dist-chi">
+            <h4>卡方 $\chi^2(\nu)$</h4>
+            <div class="formula">$$\chi^2_{\nu} = \sum_{i=1}^{\nu} Z_i^2, \quad Z_i \sim N(0,1) \text{ iid}$$</div>
+            <p><strong>性质：</strong>不对称、定义域$(0,\infty)$</p>
+            <p><strong>$E[\chi^2]=\nu$, $\mathrm{Var}(\chi^2)=2\nu$</strong></p>
+            <p><strong>用途：</strong>方差检验、拟合优度、列联表</p>
+        </div>
+        <div class="flashcard dist-f">
+            <h4>$F(p,q)$</h4>
+            <div class="formula">$$F = \frac{U/p}{V/q}, \quad U \sim \chi^2_{p}, \quad V \sim \chi^2_{q}$$</div>
+            <p><strong>性质：</strong>$F_{p,q}=1/F_{q,p}$; $t^2_{q}=F_{1,q}$</p>
+            <p><strong>用途：</strong>两方差比较、ANOVA</p>
+        </div>
+    </div>
+
+    <h3 style="margin-top:24px;">分布之间的关键关系</h3>
+    <div class="card" style="text-align:center;">
+        <p style="line-height:2.5;font-size:1.05em;">
+            $N(0,1) \;\xrightarrow{^2}\; \chi^2_1 \;\xrightarrow{\Sigma}\; \chi^2_{\nu}$<br>
+            $\displaystyle \frac{N(0,1)}{\sqrt{\chi^2_{\nu}/\nu}} = t_{\nu}$<br>
+            $\displaystyle \frac{\chi^2_{p}/p}{\chi^2_{q}/q} = F_{p,q}$<br>
+            $t^2_{\nu} = F_{1,\nu}$ ← 关键桥梁！
+        </p>
+    </div>
+</div>
+
+<!-- ===== TEST FORMULAS ===== -->
+<div class="tab-content" id="tab-test">
+    <h2>检验统计量汇总</h2>
+
+    <h3>单样本均值检验</h3>
+    <table class="data-table">
+        <tr><th>检验</th><th>条件</th><th>检验统计量</th><th>$H_0$下分布</th></tr>
+        <tr><td>Z检验</td><td>$\sigma$已知</td><td>$Z = \dfrac{\bar{Y}-\mu_0}{\sigma/\sqrt{n}}$</td><td>$N(0,1)$</td></tr>
+        <tr><td>T检验</td><td>$\sigma$未知</td><td>$T = \dfrac{\bar{Y}-\mu_0}{S/\sqrt{n}}$</td><td>$t_{n-1}$</td></tr>
+    </table>
+
+    <h3 style="margin-top:20px;">单样本方差检验</h3>
+    <table class="data-table">
+        <tr><th>检验</th><th>检验统计量</th><th>$H_0$下分布</th></tr>
+        <tr><td>$\chi^2$检验</td><td>$\chi^2 = \dfrac{(n-1)S^2}{\sigma^2_0}$</td><td>$\chi^2_{n-1}$</td></tr>
+    </table>
+
+    <h3 style="margin-top:20px;">单样本比例检验（大样本）</h3>
+    <table class="data-table">
+        <tr><th>检验</th><th>检验统计量</th><th>$H_0$下分布</th></tr>
+        <tr><td>比例Z检验</td><td>$Z = \dfrac{\hat{p}-p_0}{\sqrt{p_0(1-p_0)/n}}$</td><td>$\approx N(0,1)$</td></tr>
+    </table>
+
+    <h3 style="margin-top:20px;">双样本均值检验（独立）</h3>
+    <table class="data-table">
+        <tr><th>检验</th><th>条件</th><th>检验统计量</th><th>分布(df)</th></tr>
+        <tr><td>Z检验</td><td>$\sigma^2$已知</td><td>$Z = \dfrac{\bar{X}-\bar{Y}}{\sqrt{\sigma^2_x/n+\sigma^2_y/m}}$</td><td>$N(0,1)$</td></tr>
+        <tr><td>Pooled T</td><td>$\sigma^2$未知但相等</td><td>$T = \dfrac{\bar{X}-\bar{Y}}{S_p\sqrt{1/n+1/m}}$</td><td>$t_{n+m-2}$</td></tr>
+        <tr><td>Welch T</td><td>$\sigma^2$未知且不等</td><td>$T = \dfrac{\bar{X}-\bar{Y}}{\sqrt{S^2_x/n+S^2_y/m}}$</td><td>$t_{\nu}$ (Welch近似)</td></tr>
+    </table>
+
+    <h3 style="margin-top:20px;">配对样本均值检验</h3>
+    <table class="data-table">
+        <tr><th>检验</th><th>检验统计量</th><th>$H_0$下分布</th></tr>
+        <tr><td>配对T检验</td><td>$T = \dfrac{\bar{D}}{S_d/\sqrt{n}}$</td><td>$t_{n-1}$</td></tr>
+    </table>
+
+    <h3 style="margin-top:20px;">双样本方差检验</h3>
+    <table class="data-table">
+        <tr><th>检验</th><th>检验统计量</th><th>$H_0$下分布</th></tr>
+        <tr><td>F检验</td><td>$F = \dfrac{S^2_x}{S^2_y}$</td><td>$F_{n-1,m-1}$</td></tr>
+    </table>
+
+    <h3 style="margin-top:20px;">双样本比例检验（大样本）</h3>
+    <table class="data-table">
+        <tr><th>检验</th><th>检验统计量</th><th>$H_0$下分布</th></tr>
+        <tr><td>二比例Z检验</td><td>$Z = \dfrac{\hat{p}_x-\hat{p}_y}{\sqrt{\hat{p}(1-\hat{p})(1/n+1/m)}}$</td><td>$\approx N(0,1)$</td></tr>
+    </table>
+
+    <h3 style="margin-top:20px;">拟合优度与独立性</h3>
+    <table class="data-table">
+        <tr><th>检验</th><th>检验统计量</th><th>分布(df)</th></tr>
+        <tr><td>$\chi^2$拟合优度</td><td>$D = \sum \dfrac{(O-E)^2}{E}$</td><td>$\chi^2_{t-1-s}$</td></tr>
+        <tr><td>列联表独立性</td><td>$D_2 = \sum \dfrac{(O-\hat{E})^2}{\hat{E}}$</td><td>$\chi^2_{(r-1)(c-1)}$</td></tr>
+    </table>
+
+    <h3 style="margin-top:20px;">回归分析</h3>
+    <table class="data-table">
+        <tr><th>检验</th><th>检验统计量</th><th>分布(df)</th></tr>
+        <tr><td>斜率检验</td><td>$T = \dfrac{\hat{\beta}_1}{S/\sqrt{SS_x}}$</td><td>$t_{n-2}$</td></tr>
+        <tr><td>相关系数检验</td><td>$T = \dfrac{R\sqrt{n-2}}{\sqrt{1-R^2}}$</td><td>$t_{n-2}$</td></tr>
+        <tr><td>回归ANOVA</td><td>$F = \dfrac{MSR}{MSE}$</td><td>$F_{1,n-2}$</td></tr>
+    </table>
+
+    <h3 style="margin-top:20px;">方差分析</h3>
+    <table class="data-table">
+        <tr><th>检验</th><th>检验统计量</th><th>分布(df)</th></tr>
+        <tr><td>单因素ANOVA</td><td>$F = \dfrac{MSTR}{MSE}$</td><td>$F_{k-1,n-k}$</td></tr>
+        <tr><td>对比检验</td><td>$F = \dfrac{SSC}{MSE}$</td><td>$F_{1,n-k}$</td></tr>
+    </table>
+</div>
+
+<!-- ===== CONFIDENCE INTERVALS ===== -->
+<div class="tab-content" id="tab-ci">
+    <h2>置信区间汇总</h2>
+
+    <table class="compare-table">
+        <tr><th>参数</th><th>条件</th><th>$(1-\alpha) \times 100\%$ 置信区间</th></tr>
+        <tr><td>$\mu$</td><td>$\sigma$已知</td><td>$\bar{Y} \pm z_{\alpha/2} \cdot \dfrac{\sigma}{\sqrt{n}}$</td></tr>
+        <tr><td>$\mu$</td><td>$\sigma$未知</td><td>$\bar{Y} \pm t_{\alpha/2,n-1} \cdot \dfrac{S}{\sqrt{n}}$</td></tr>
+        <tr><td>$\mu$</td><td>$n$大（$\sigma$未知）</td><td>$\bar{Y} \pm z_{\alpha/2} \cdot \dfrac{S}{\sqrt{n}}$（近似）</td></tr>
+        <tr><td>$\sigma^2$</td><td>—</td><td>$\left[\dfrac{(n-1)S^2}{\chi^2_{1-\alpha/2}},\; \dfrac{(n-1)S^2}{\chi^2_{\alpha/2}}\right]$</td></tr>
+        <tr><td>$p$</td><td>大样本</td><td>$\hat{p} \pm z_{\alpha/2} \cdot \sqrt{\dfrac{\hat{p}(1-\hat{p})}{n}}$</td></tr>
+        <tr><td>$\mu_x-\mu_y$</td><td>等方差</td><td>$(\bar{x}-\bar{y}) \pm t_{\alpha/2,n+m-2} \cdot S_p\sqrt{\dfrac{1}{n}+\dfrac{1}{m}}$</td></tr>
+        <tr><td>$\mu_x-\mu_y$</td><td>不等方差</td><td>$(\bar{x}-\bar{y}) \pm t_{\alpha/2,\nu} \cdot \sqrt{\dfrac{s^2_x}{n}+\dfrac{s^2_y}{m}}$</td></tr>
+        <tr><td>$\sigma^2_x/\sigma^2_y$</td><td>—</td><td>$\left[\dfrac{s^2_x}{s^2_y} \cdot F_{\alpha/2,n-1,m-1},\; \dfrac{s^2_x}{s^2_y} \cdot F_{1-\alpha/2,n-1,m-1}\right]$</td></tr>
+        <tr><td>$p_x-p_y$</td><td>大样本</td><td>$(\hat{p}_x-\hat{p}_y) \pm z_{\alpha/2}\sqrt{\dfrac{\hat{p}_x(1-\hat{p}_x)}{n}+\dfrac{\hat{p}_y(1-\hat{p}_y)}{m}}$</td></tr>
+        <tr><td>$\beta_1$（斜率）</td><td>—</td><td>$\hat{\beta}_1 \pm t_{\alpha/2,n-2} \cdot \dfrac{S}{\sqrt{SS_x}}$</td></tr>
+        <tr><td>$E(Y|x)$</td><td>—</td><td>$\hat{y} \pm t_{\alpha/2,n-2} \cdot S\sqrt{\dfrac{1}{n}+\dfrac{(x-\bar{x})^2}{SS_x}}$</td></tr>
+        <tr><td>未来$Y$</td><td>—</td><td>$\hat{y} \pm t_{\alpha/2,n-2} \cdot S\sqrt{1+\dfrac{1}{n}+\dfrac{(x-\bar{x})^2}{SS_x}}$</td></tr>
+    </table>
+</div>
+
+<!-- ===== CRITICAL VALUES ===== -->
+<div class="tab-content" id="tab-critical">
+    <h2>常用临界值速记</h2>
+
+    <h3>标准正态分布 $N(0,1)$</h3>
+    <table class="data-table" style="max-width:500px;">
+        <tr><th>$\alpha$</th><th>单侧 $z_{\alpha}$</th><th>双侧 $z_{\alpha/2}$</th></tr>
+        <tr><td>0.10</td><td>1.28</td><td>1.645</td></tr>
+        <tr><td><strong>0.05</strong></td><td><strong>1.645</strong></td><td><strong>1.96</strong></td></tr>
+        <tr><td>0.025</td><td>1.96</td><td>2.24</td></tr>
+        <tr><td><strong>0.01</strong></td><td><strong>2.33</strong></td><td><strong>2.58</strong></td></tr>
+        <tr><td>0.005</td><td>2.58</td><td>2.81</td></tr>
+    </table>
+
+    <h3 style="margin-top:20px;">t分布常用临界值 (双侧 $\alpha=0.05$)</h3>
+    <table class="data-table" style="max-width:500px;">
+        <tr><th>$df$</th><th>5</th><th>10</th><th>15</th><th>20</th><th>25</th><th>30</th><th>$\infty$</th></tr>
+        <tr><td>$t_{0.025,df}$</td><td>2.571</td><td>2.228</td><td>2.131</td><td>2.086</td><td>2.060</td><td>2.042</td><td>1.96</td></tr>
+    </table>
+    <p style="margin-top:6px;color:var(--text-light);">记住：$df=\infty$时$t=N(0,1)$，即$z_{0.025}=1.96$。$df>30$时可用正态近似。</p>
+
+    <h3 style="margin-top:20px;">P值决策规则</h3>
+    <table class="data-table" style="max-width:500px;">
+        <tr><th>$H_1$方向</th><th>P值公式</th></tr>
+        <tr><td>右侧：$\mu > \mu_0$</td><td>$P(\text{检验统计量} > \text{观测值} \mid H_0)$</td></tr>
+        <tr><td>左侧：$\mu < \mu_0$</td><td>$P(\text{检验统计量} < \text{观测值} \mid H_0)$</td></tr>
+        <tr><td>双侧：$\mu \neq \mu_0$</td><td>$2 \cdot P(\text{检验统计量} > |\text{观测值}| \mid H_0)$</td></tr>
+    </table>
+
+    <h3 style="margin-top:20px;">GLRT大样本近似</h3>
+    <div class="card">
+        <div class="formula">$$-2 \log \lambda \;\xrightarrow{d}\; \chi^2_1 \quad \text{(Wilks' Theorem)}$$</div>
+        <p>拒绝$H_0$当 $-2 \log \lambda > \chi^2_{\alpha,1} = 3.84$（$\alpha=0.05$）。</p>
+    </div>
+</div>
+
+</div>
+
+</main>
+
+<button id="backToTop" class="back-to-top" title="回到顶部">↑</button>
+<script src="js/app.js"></script>
+<!-- Chatbot -->
+<div id="chatbot-toggle" class="chatbot-toggle" title="学习助手">💬</div>
+<div id="chatbot-panel" class="chatbot-panel">
+  <div class="chatbot-header"><span>🤖 学习助手</span><button id="chatbot-close">✕</button></div>
+  <div id="chatbot-messages" class="chatbot-messages"></div>
+  <div id="chatbot-suggestions" class="chatbot-suggestions"></div>
+  <div class="chatbot-input-area">
+    <input id="chatbot-input" type="text" placeholder="输入你的问题..." />
+    <button id="chatbot-send">发送</button>
+  </div>
+</div>
+<script src="js/chatbot.js"></script>
+</body>
+</html>

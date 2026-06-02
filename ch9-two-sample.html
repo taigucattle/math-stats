@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第9章 - 双样本推断 | 数理统计教程</title><link rel="stylesheet" href="css/style.css">
+<script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};</script>
+<script id="MathJax-script" async src="js/mathjax/tex-mml-chtml.js"></script></head>
+<body>
+<aside class="sidebar"><div class="sidebar-header"><h1>📊 数理统计</h1><div class="subtitle">Mathematical Statistics</div></div><nav class="sidebar-nav">
+<div class="nav-section"><div class="nav-section-title">概览</div><a href="index.html" class="nav-link"><span class="icon">🏠</span> 学习中心</a><a href="formulas.html" class="nav-link"><span class="icon">📐</span> 公式速查</a><a href="test-selection.html" class="nav-link"><span class="icon">🗺️</span> 检验选择指南</a></div>
+<div class="nav-section"><div class="nav-section-title">章节</div><a href="ch6-hypothesis-testing.html" class="nav-link"><span class="icon">6️⃣</span> 假设检验基础</a><a href="ch7-normal-inference.html" class="nav-link"><span class="icon">7️⃣</span> 正态分布推断</a><a href="ch9-two-sample.html" class="nav-link active"><span class="icon">9️⃣</span> 双样本推断</a><a href="ch10-goodness-of-fit.html" class="nav-link"><span class="icon">🔟</span> 拟合优度检验</a><a href="ch11-regression.html" class="nav-link"><span class="icon">📈</span> 回归分析</a><a href="ch12-anova.html" class="nav-link"><span class="icon">📊</span> 方差分析</a></div></nav></aside>
+<main class="main-content">
+<div class="content-header"><h1>9️⃣ 第9章：双样本推断</h1><div class="meta">比较两个总体——独立、配对、等方差、不等方差</div></div>
+
+<div class="objective-bar"><h3>🎯 学完本章，你将能够：</h3><ul>
+<li>根据数据结构（独立/配对、方差已知/未知/相等/不等）选择正确的检验</li>
+<li>理解四种双样本情形的递进逻辑：理想→等方差→不等方差→配对</li>
+<li>用F检验比较两个总体的方差</li>
+<li>比较两个总体的比例</li>
+<li>构造双样本问题的置信区间</li></ul></div>
+
+<div class="section"><h2>9.1 问题的提出：从单样本到双样本</h2>
+
+<div class="motivation-box"><div class="mot-title">🌊 河流上下游的碱度一样吗？</div><p>下游15个测点：$\bar{x}_1=99.0$, $\sigma_1=25$。上游10个测点：$\bar{x}_2=80.5$, $\sigma_2=10$。下游碱度显著高于上游吗？</p><p>第7章只能检验<strong>一个</strong>总体均值是否等于某个常数。现在我们需要比较<strong>两个</strong>总体均值——$\mu_1$和$\mu_2$是否相等？</p></div>
+
+<div class="intuition-box"><div class="int-title">💡 核心思路：检验均值差</div><p>$H_0: \mu_1 = \mu_2$ 等价于 $H_0: \mu_1 - \mu_2 = 0$。自然的检验统计量基于样本均值差：$\bar{X}_1 - \bar{X}_2$。</p><p>但$\bar{X}_1 - \bar{X}_2$的方差取决于<strong>两个样本的方差和样本量</strong>——这就产生了四种不同的情形。</p></div>
+</div>
+
+<div class="section"><h2>9.2 四种情形：一个递进的故事</h2>
+
+<div class="narrative-transition">我们的探索从最简单的情况开始，逐步放宽假设，最后考虑一个完全不同的设计。</div>
+
+<h3>Case 1: 独立样本，方差已知——最理想的情况</h3>
+<div class="intuition-box"><div class="int-title">💡 两个独立的Z检验组合在一起</div><p>因为两个样本独立：$Var(\bar{X}_1 - \bar{X}_2) = Var(\bar{X}_1) + Var(\bar{X}_2) = \sigma_1^2/n_1 + \sigma_2^2/n_2$。所以均值差的分布是：</p></div>
+<div class="formula-box">$$\bar{X}_1 - \bar{X}_2 \sim N\left(\mu_1-\mu_2,\; \frac{\sigma_1^2}{n_1} + \frac{\sigma_2^2}{n_2}\right)$$</div>
+
+<div class="example-box"><div class="example-title">🔢 河流碱度（完整计算）</div><p>$n_1=15,\bar{x}_1=99.0,\sigma_1=25$; $n_2=10,\bar{x}_2=80.5,\sigma_2=10$。α=0.01。</p><p><strong>思考：</strong>下游碱度"更高"—右侧检验。$H_0: \mu_1=\mu_2$ vs $H_1: \mu_1>\mu_2$。</p>
+<p>$z = (99.0-80.5)/\sqrt{25^2/15 + 10^2/10} = 18.5/7.22 = \mathbf{2.57}$</p>
+<p>$z_{0.01}=2.33$。2.57 > 2.33。P=0.0051。<strong>拒绝H₀</strong>。下游碱度显著更高。</p></div>
+
+<div class="narrative-transition">但现实中σ₁和σ₂几乎永远未知——这就是为什么我们需要下面的情形。</div>
+
+<h3>Case 2: 独立样本，方差未知但相等——Pooled T检验</h3>
+<div class="motivation-box"><div class="mot-title">🎯 σ₁=σ₂=σ但σ未知怎么办？</div><p>如果我们可以假设两个总体方差相等（这个假设需要检验——见F检验），就可以用<strong>两个样本联合估计</strong>共同的σ²。这比各自估计更精确。</p></div>
+
+<div class="def-box"><div class="def-title">📖 合并方差(Pooled Variance)</div><p>$S_p^2 = \frac{(n-1)S_X^2 + (m-1)S_Y^2}{n+m-2}$——两个样本方差的加权平均，权重为各自的自由度。</p></div>
+<div class="formula-box">$$T = \frac{\bar{X} - \bar{Y}}{S_p\sqrt{\frac{1}{n} + \frac{1}{m}}} \sim t_{n+m-2}$$</div>
+<p>自由度是n+m-2：估计了两个均值，从总数据量中减去了2个自由度。</p>
+
+<div class="example-box"><div class="example-title">🍞 面包店：开窗vs关窗</div><p>开窗：n=10, $\bar{x}=202.18$, $s_X^2=115.73$。关窗：m=10, $\bar{y}=188.47$, $s_Y^2=156.65$。</p>
+<p>$S_p^2 = (9\times115.73+9\times156.65)/18 = 136.19$。$t = (202.18-188.47)/(\sqrt{136.19}\times\sqrt{0.2}) = 13.71/5.22 = \mathbf{2.63}$。</p>
+<p>$t_{0.05,18}=1.734$。2.63>1.734。P=0.0085。<strong>拒绝H₀</strong>。面包香味促进了销售。</p></div>
+
+<div class="narrative-transition">但"方差相等"是一个很强的假设——如果它不成立呢？</div>
+
+<h3>Case 3: 独立样本，方差未知且不等——Welch's T检验（最常用！）</h3>
+<div class="key-insight"><div class="ki-label">💡 实践建议</div><div class="ki-text">如果你不确定方差是否相等，直接用Welch T。它在等方差时几乎和Pooled T一样好，在不等方差时远优于Pooled T。</div></div>
+
+<div class="formula-box">$$T = \frac{\bar{X} - \bar{Y}}{\sqrt{\frac{S_X^2}{n} + \frac{S_Y^2}{m}}} \approx t_\nu$$</div>
+<p>自由度ν由Satterthwaite公式估计（数据驱动的自由度）：</p>
+<div class="formula-box">$$\nu = \frac{(s_X^2/n + s_Y^2/m)^2}{\frac{(s_X^2/n)^2}{n-1} + \frac{(s_Y^2/m)^2}{m-1}}$$</div>
+
+<div class="example-box"><div class="example-title">🥤 饮料机</div><p>A: n=10, $\bar{x}=203$, $s_X=6$。B: m=15, $\bar{y}=206$, $s_Y=3$。</p>
+<p>$t = (203-206)/\sqrt{36/10+9/15} = -3/2.05 = \mathbf{-1.46}$。$\nu \approx 12$。</p>
+<p>$t_{0.025,12}=2.18$。|-1.46|<2.18。P=0.168。<strong>不拒绝H₀</strong>。没有显著差异。</p></div>
+
+<div class="narrative-transition">以上三种都是独立样本。但有时数据天然成对——这时有更高效的方法。</div>
+
+<h3>Case 4: 配对样本——最聪明的设计</h3>
+<div class="motivation-box"><div class="mot-title">🎯 同一对象的前后比较</div><p>11个区域的月销售额，广告前后对比。每个区域有两个数据——它们<strong>不是独立的</strong>（同一个区域的销售水平天然相关）。</p></div>
+
+<div class="key-insight"><div class="ki-label">🔑 核心技巧</div><div class="ki-text">定义差值$D_i = X_i - Y_i$。问题转化为单样本T检验：$H_0: \mu_D = 0$。配对消除了个体间变异——更高效！</div></div>
+
+<div class="formula-box">$$T = \frac{\bar{D}}{S_D/\sqrt{n}} \sim t_{n-1}$$</div>
+
+<div class="example-box"><div class="example-title">📺 广告效果</div><p>11个区域前后差值：$\bar{d}=0.855$, $s_D=0.907$。</p>
+<p>$t = 0.855/(0.907/\sqrt{11}) = 0.855/0.273 = \mathbf{3.13}$。$t_{0.05,10}=1.81$。</p>
+<p>3.13>1.81。P=0.0053。<strong>拒绝H₀</strong>。广告显著提高了销售额。</p></div>
+
+<div class="pitfall-inline"><div class="pit-title">⚠️ 绝对不能用独立T检验处理配对数据！</div><p>独立T检验假设两组不相关。配对数据的相关性会使独立T检验的标准误估计错误→P值不可靠→结论可能完全错误。</p></div>
+
+<div class="selfcheck-box"><div class="sc-question" onclick="this.nextElementSibling.classList.toggle('show')">🤔 为什么配对设计比独立设计更高效？</div><div class="sc-answer"><p>配对消除了个体间变异。如果11个区域的"基础销售水平"差异很大（比如有的区域天然卖得多），这种差异在独立设计中会进入误差项，降低检验功效。配对设计通过计算差值$D_i=X_i-Y_i$消除了个体效应——每个区域自己和自己比。结果：$S_D$通常远小于合并的$S_p$，即使用更少的自由度(n-1 vs n+m-2)，功效反而更高。</p></div></div>
+</div>
+
+<div class="section"><h2>9.3 F检验：比较两个方差</h2>
+
+<div class="motivation-box"><div class="mot-title">🎯 在选Case 2还是Case 3之前……</div><p>我们需要知道两个方差是否相等。F检验帮助判断：$H_0: \sigma_X^2 = \sigma_Y^2$。</p></div>
+
+<div class="def-box"><div class="def-title">📖 F分布</div><p>若$U\sim\chi^2_p$, $V\sim\chi^2_q$且独立：$F = \frac{U/p}{V/q} \sim F_{p,q}$。</p></div>
+
+<div class="formula-box">$$F = \frac{S_X^2}{S_Y^2} \sim F_{n-1,m-1} \quad \text{(在$H_0$下)}$$</div>
+
+<div class="thm-box"><div class="thm-title">📐 F分布三性质</div><p>1. $F_{p,q} = 1/F_{q,p}$（倒数关系）<br>2. $t_q^2 = F_{1,q}$（t与F的桥梁——T检验与ANOVA等价性的根源！）<br>3. $q \cdot F_{p,q} \to \chi^2_p$（q→∞时）</p></div>
+
+<div class="pitfall-inline"><div class="pit-title">⚠️ F检验对非正态非常敏感</div><p>数据偏离正态时F检验的Type I error可能严重偏离名义水平。考虑Levene检验作为稳健替代。</p></div>
+</div>
+
+<div class="section"><h2>9.4 比较两个比例</h2>
+<p>Lister的经典实验：用石炭酸的手术(n=40, 存活34, 85%) vs 不用(m=35, 存活19, 54%)。消毒有效吗？</p>
+<p>在$H_0: p_X=p_Y$下合并估计：$\hat{p} = (x+y)/(n+m) = 53/75 = 0.707$</p>
+<div class="formula-box">$$Z = \frac{\hat{p}_X - \hat{p}_Y}{\sqrt{\hat{p}(1-\hat{p})(1/n + 1/m)}} \approx N(0,1)$$</div>
+<div class="example-box"><div class="example-title">🔢 Lister实验</div><p>$z=(0.85-0.543)/\sqrt{0.707\times0.293\times(1/40+1/35)} = 0.307/0.105 = \mathbf{2.92}$。P=0.0018。<strong>石炭酸显著提高存活率。</strong></p></div></div>
+
+<div class="chapter-summary"><h2>📋 本章总结</h2><div class="summary-grid">
+<div class="summary-item"><strong>Case 1 (σ已知)</strong><br>$Z=(\bar{X}-\bar{Y})/\sqrt{\sigma_X^2/n+\sigma_Y^2/m}$</div>
+<div class="summary-item"><strong>Case 2 (σ等,未知)</strong><br>$T=(\bar{X}-\bar{Y})/(S_p\sqrt{1/n+1/m}) \sim t_{n+m-2}$</div>
+<div class="summary-item"><strong>Case 3 (σ不等)</strong><br>$T=(\bar{X}-\bar{Y})/\sqrt{S_X^2/n+S_Y^2/m} \approx t_\nu$ <strong>←最推荐</strong></div>
+<div class="summary-item"><strong>Case 4 (配对)</strong><br>$T=\bar{D}/(S_D/\sqrt{n}) \sim t_{n-1}$，消除个体变异</div>
+<div class="summary-item"><strong>F检验</strong><br>$F=S_X^2/S_Y^2 \sim F_{n-1,m-1}$；$t_q^2=F_{1,q}$</div>
+<div class="summary-item"><strong>二比例</strong><br>$Z=(\hat{p}_X-\hat{p}_Y)/\sqrt{\hat{p}(1-\hat{p})(1/n+1/m)}$</div>
+</div></div>
+
+<p style="text-align:center;margin:40px 0 20px;"><a href="ch7-normal-inference.html" class="btn btn-outline">← 第7章</a>&nbsp;&nbsp;<a href="ch10-goodness-of-fit.html" class="btn btn-primary">第10章：拟合优度检验 →</a></p>
+</main>
+<button id="backToTop" class="back-to-top" title="回到顶部">↑</button><script src="js/app.js"></script>
+<div id="chatbot-toggle" class="chatbot-toggle" title="学习助手">💬</div><div id="chatbot-panel" class="chatbot-panel"><div class="chatbot-header"><span>🤖 学习助手</span><button id="chatbot-close">✕</button></div><div id="chatbot-messages" class="chatbot-messages"></div><div id="chatbot-suggestions" class="chatbot-suggestions"></div><div class="chatbot-input-area"><input id="chatbot-input" type="text" placeholder="输入你的问题..." /><button id="chatbot-send">发送</button></div></div>
+<script src="js/chatbot.js"></script>
+</body></html>

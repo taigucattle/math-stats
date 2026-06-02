@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第12章 - 方差分析 | 数理统计教程</title><link rel="stylesheet" href="css/style.css">
+<script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};</script>
+<script id="MathJax-script" async src="js/mathjax/tex-mml-chtml.js"></script></head>
+<body>
+<aside class="sidebar"><div class="sidebar-header"><h1>📊 数理统计</h1><div class="subtitle">Mathematical Statistics</div></div><nav class="sidebar-nav">
+<div class="nav-section"><div class="nav-section-title">概览</div><a href="index.html" class="nav-link"><span class="icon">🏠</span> 学习中心</a><a href="formulas.html" class="nav-link"><span class="icon">📐</span> 公式速查</a><a href="test-selection.html" class="nav-link"><span class="icon">🗺️</span> 检验选择指南</a></div>
+<div class="nav-section"><div class="nav-section-title">章节</div><a href="ch6-hypothesis-testing.html" class="nav-link"><span class="icon">6️⃣</span> 假设检验基础</a><a href="ch7-normal-inference.html" class="nav-link"><span class="icon">7️⃣</span> 正态分布推断</a><a href="ch9-two-sample.html" class="nav-link"><span class="icon">9️⃣</span> 双样本推断</a><a href="ch10-goodness-of-fit.html" class="nav-link"><span class="icon">🔟</span> 拟合优度检验</a><a href="ch11-regression.html" class="nav-link"><span class="icon">📈</span> 回归分析</a><a href="ch12-anova.html" class="nav-link active"><span class="icon">📊</span> 方差分析</a></div></nav></aside>
+<main class="main-content">
+<div class="content-header"><h1>📊 第12章：方差分析 (ANOVA)</h1><div class="meta">比较多个总体——从T检验到F检验的推广</div></div>
+
+<div class="objective-bar"><h3>🎯 学完本章，你将能够：</h3><ul>
+<li>理解ANOVA的核心思想：比较"组间变异"和"组内变异"</li>
+<li>填写和解读ANOVA表格并进行F检验</li>
+<li>理解为什么F检验是单侧的</li>
+<li>处理多重比较问题(Bonferroni和Tukey's HSD)</li>
+<li>用对比(Contrast)检验特定的均值模式</li></ul></div>
+
+<div class="section"><h2>12.1 从两样本到多样本：T检验不够用了</h2>
+
+<div class="motivation-box"><div class="mot-title">🚗 三种车型的油耗一样吗？</div><p>A型(5辆)：27,24,22,26,28。B型(6辆)：28,29,26,24,29,30。C型(4辆)：27,28,31,30。三种车的平均油耗有差异吗？第9章的T检验只能比较<strong>两个</strong>组。现在需要新方法。</p></div>
+
+<div class="intuition-box"><div class="int-title">💡 为什么叫"方差分析"？</div><p>我们不直接比较均值，而是比较两种"变异"：<strong>组间变异</strong>(各组均值之间的差异)和<strong>组内变异</strong>(同一组内个体之间的差异)。组间远大于组内→组均值不相等。这种"比较方差"的方法得名<strong>方差分析(ANOVA)</strong>。</p></div>
+
+<div class="key-insight"><div class="ki-label">🔑 先看k=2：ANOVA = T检验</div><div class="ki-text">当只有两组时，ANOVA的F检验等价于Pooled T检验：$F = t^2$。ANOVA就是T检验向多组的自然推广。</div></div>
+</div>
+
+<div class="section"><h2>12.2 平方和分解：ANOVA的数学核心</h2>
+
+<div class="intuition-box"><div class="int-title">💡 班级考试分数的类比</div><p>一个年级的总分差异 = 各班平均分之间的差异 + 各班内部学生之间的差异。如果各班平均分差异很大，而各班内部差异不大→不同班级水平确实不同。ANOVA做的就是把这个直觉数学化。</p></div>
+
+<div class="thm-box"><div class="thm-title">📐 平方和分解定理</div>
+<div class="formula-box">$$\underbrace{\sum\sum(Y_{ij}-\bar{Y}_{\cdot\cdot})^2}_{SSTOT} = \underbrace{\sum n_j(\bar{Y}_{\cdot j}-\bar{Y}_{\cdot\cdot})^2}_{SSTR} + \underbrace{\sum\sum(Y_{ij}-\bar{Y}_{\cdot j})^2}_{SSE}$$</div>
+<p style="text-align:center;">$$SSTOT = SSTR + SSE$$</p></div>
+
+<div class="derivation-box"><button class="derivation-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')">📐 点击展开：为什么F检验是单侧的？<span class="arrow">▶</span></button>
+<div class="derivation-content"><p>$E(MSTR)=\sigma^2+\frac{1}{k-1}\sum n_j(\mu_j-\mu)^2$；$E(MSE)=\sigma^2$。</p><p>H₀为真→额外项=0→$E(MSTR)=\sigma^2=E(MSE)$→F≈1。<br>H₁为真→额外项>0→$E(MSTR)>\sigma^2$→F>1。</p><p>因此只拒绝<strong>过大</strong>的F值——F检验天然是单侧的！</p></div></div>
+</div>
+
+<div class="section"><h2>12.3 F检验和ANOVA表格</h2>
+
+<div class="thm-box"><div class="thm-title">📐 F统计量</div>
+<div class="formula-box">$$F = \frac{SSTR/(k-1)}{SSE/(n-k)} = \frac{MSTR}{MSE} \sim F_{k-1,n-k}$$</div></div>
+
+<table class="data-table"><tr><th>来源</th><th>df</th><th>SS</th><th>MS</th><th>F</th></tr>
+<tr><td>处理</td><td>$k-1$</td><td>SSTR</td><td>$MSTR$</td><td rowspan="2">$MSTR/MSE$</td></tr>
+<tr><td>误差</td><td>$n-k$</td><td>SSE</td><td>$MSE$</td></tr>
+<tr><td>总计</td><td>$n-1$</td><td>SSTOT</td><td></td><td></td></tr></table>
+
+<div class="example-box"><div class="example-title">🔢 三种车型——完整手工计算</div>
+<p>组均值：$\bar{y}_A=25.4$, $\bar{y}_B=27.67$, $\bar{y}_C=29.0$。总均值27.27。</p>
+<p>SSTR=5(25.4-27.27)²+6(27.67-27.27)²+4(29-27.27)²=<strong>30.43</strong></p>
+<p>SSE=各组内平方和=23.2+25.33+10=<strong>58.53</strong></p>
+<p>F=(30.43/2)/(58.53/12)=15.22/4.88=<strong>3.12</strong>。$F_{0.05,2,12}=3.89$。</p>
+<p>3.12<3.89→<strong>不拒绝H₀</strong>。在0.05水平，三种车油耗无显著差异（边缘情况）。</p></div>
+</div>
+
+<div class="section"><h2>12.4 多重比较：ANOVA显著之后</h2>
+
+<div class="pitfall-inline"><div class="pit-title">⚠️ 不能简单做多个T检验！</div><p>做10个独立α=0.05的检验：P(至少错一次)=$1-0.95^{10}=\mathbf{40\%}$！远大于5%。</p></div>
+
+<p><strong>Bonferroni校正：</strong>每个检验用α/m。简单但保守。由Boole不等式保证族系错误率≤α。</p>
+<p><strong>Tukey's HSD（推荐）：</strong>基于Studentized Range分布，对所有配对比较同时控制族系错误率，比Bonferroni更精确。</p>
+<div class="formula-box">$$(\bar{Y}_{\cdot i} - \bar{Y}_{\cdot j}) \pm \frac{Q_{\alpha,k,n-k}}{\sqrt{2}} \sqrt{MSE\left(\frac{1}{n_i}+\frac{1}{n_j}\right)}$$</div>
+
+<div class="selfcheck-box"><div class="sc-question" onclick="this.nextElementSibling.classList.toggle('show')">🤔 Bonferroni和Tukey的HSD什么时候用哪个？</div><div class="sc-answer"><p>Bonferroni：通用(任何检验都能用)，保守(功效低)，适合少量预设计比较。Tukey's HSD：专门为所有配对比较设计，更精确(功效更高)，是ANOVA后配对比较的标准选择。</p></div></div>
+</div>
+
+<div class="section"><h2>12.5 对比(Contrast)</h2>
+<div class="def-box"><div class="def-title">📖 $C = \sum c_j \mu_j$，$\sum c_j = 0$</div><p>检验特定模式。例：$H_0: \mu_1=\mu_2$→$C=\mu_1-\mu_2$。$H_0: (\mu_1+\mu_2)/2=\mu_3$→$C=0.5\mu_1+0.5\mu_2-\mu_3$。</p></div>
+<div class="formula-box">$$F = \frac{SSC}{MSE} = \frac{\hat{C}^2/(\sum c_j^2/n_j)}{MSE} \sim F_{1,n-k}$$</div>
+</div>
+
+<div class="chapter-summary"><h2>📋 本章总结</h2><div class="summary-grid">
+<div class="summary-item"><strong>平方和分解</strong><br>SSTOT=SSTR+SSE：总=组间+组内</div>
+<div class="summary-item"><strong>F检验</strong><br>$F=MSTR/MSE \sim F_{k-1,n-k}$；单侧</div>
+<div class="summary-item"><strong>多重比较</strong><br>Bonferroni(保守), Tukey(精确)</div>
+<div class="summary-item"><strong>对比</strong><br>$C=\sum c_j\mu_j$, $\sum c_j=0$</div>
+<div class="summary-item"><strong>k=2</strong><br>$F=t^2$——ANOVA=T检验</div>
+</div></div>
+
+<p style="text-align:center;margin:40px 0 20px;"><a href="ch11-regression.html" class="btn btn-outline">← 第11章</a>&nbsp;&nbsp;<a href="index.html" class="btn btn-primary">🏠 回到学习中心</a></p>
+</main>
+<button id="backToTop" class="back-to-top" title="回到顶部">↑</button><script src="js/app.js"></script>
+<div id="chatbot-toggle" class="chatbot-toggle" title="学习助手">💬</div><div id="chatbot-panel" class="chatbot-panel"><div class="chatbot-header"><span>🤖 学习助手</span><button id="chatbot-close">✕</button></div><div id="chatbot-messages" class="chatbot-messages"></div><div id="chatbot-suggestions" class="chatbot-suggestions"></div><div class="chatbot-input-area"><input id="chatbot-input" type="text" placeholder="输入你的问题..." /><button id="chatbot-send">发送</button></div></div>
+<script src="js/chatbot.js"></script>
+</body></html>

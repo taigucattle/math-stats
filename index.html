@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数理统计学习中心 - Mathematical Statistics</title>
+<link rel="stylesheet" href="css/style.css">
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [["$", "$"], ["\(", "\)"]],
+    displayMath: [["$$", "$$"], ["\[", "\]"]]
+  },
+  options: {
+    skipHtmlTags: ["script", "noscript", "style", "textarea", "pre"]
+  }
+};
+</script>
+<script id="MathJax-script" async src="js/mathjax/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<!-- Sidebar -->
+<aside class="sidebar">
+    <div class="sidebar-header">
+        <h1>📊 数理统计</h1>
+        <div class="subtitle">Mathematical Statistics</div>
+    </div>
+    <nav class="sidebar-nav">
+        <div class="nav-section">
+            <div class="nav-section-title">概览</div>
+            <a href="index.html" class="nav-link active"><span class="icon">🏠</span> 学习中心</a>
+            <a href="formulas.html" class="nav-link"><span class="icon">📐</span> 公式速查</a>
+            <a href="test-selection.html" class="nav-link"><span class="icon">🗺️</span> 检验选择指南</a>
+        </div>
+        <div class="nav-section">
+            <div class="nav-section-title">章节</div>
+            <a href="ch6-hypothesis-testing.html" class="nav-link"><span class="icon">6️⃣</span> 假设检验基础</a>
+            <a href="ch7-normal-inference.html" class="nav-link"><span class="icon">7️⃣</span> 正态分布推断</a>
+            <a href="ch9-two-sample.html" class="nav-link"><span class="icon">9️⃣</span> 双样本推断</a>
+            <a href="ch10-goodness-of-fit.html" class="nav-link"><span class="icon">🔟</span> 拟合优度检验</a>
+            <a href="ch11-regression.html" class="nav-link"><span class="icon">📈</span> 回归分析</a>
+            <a href="ch12-anova.html" class="nav-link"><span class="icon">📊</span> 方差分析</a>
+        </div>
+    </nav>
+</aside>
+
+<!-- Main -->
+<main class="main-content">
+
+<!-- Hero -->
+<section class="hero">
+    <h1>📚 数理统计学习中心</h1>
+    <p>基于 Richard Larsen & Morris Marx《An Introduction to Mathematical Statistics and Its Applications》第5版 · 第6-12章</p>
+</section>
+
+<!-- Quick Stats -->
+<div class="card-grid">
+    <div class="card">
+        <h3><span class="emoji">📖</span> 6 个章节</h3>
+        <p>从假设检验到方差分析，涵盖统计推断的核心方法</p>
+        <div class="card-tags">
+            <span class="tag">假设检验</span><span class="tag">参数估计</span><span class="tag">回归</span><span class="tag">ANOVA</span>
+        </div>
+    </div>
+    <div class="card">
+        <h3><span class="emoji">📐</span> 4 大分布</h3>
+        <p>深入理解正态分布、t分布、卡方分布和F分布在统计推断中的作用</p>
+        <div class="card-tags">
+            <span class="tag">$N(0,1)$</span><span class="tag">$t_{\nu}$</span><span class="tag">$\chi^2_{\nu}$</span><span class="tag">$F_{p,q}$</span>
+        </div>
+    </div>
+    <div class="card">
+        <h3><span class="emoji">🎯</span> 10+ 种检验方法</h3>
+        <p>Z检验、T检验、F检验、卡方检验、KS检验等，附决策树助你选择</p>
+        <div class="card-tags">
+            <span class="tag">Z-Test</span><span class="tag">T-Test</span><span class="tag">F-Test</span><span class="tag">χ²-Test</span>
+        </div>
+    </div>
+</div>
+
+<!-- Chapter Cards -->
+<h2 style="margin-bottom:16px;">📑 章节导航</h2>
+<div class="card-grid">
+
+    <div class="card">
+        <h3><span class="emoji">6️⃣</span> 假设检验基础</h3>
+        <p>假设检验的核心概念：原假设与备择假设、两类错误、功效、P值、广义似然比检验</p>
+        <div class="card-tags">
+            <span class="tag">Z-Test (σ known)</span><span class="tag">Binomial Test</span><span class="tag">Type I/II Error</span><span class="tag">Power</span><span class="tag">GLRT</span>
+        </div>
+        <a href="ch6-hypothesis-testing.html" class="btn btn-primary">进入学习 →</a>
+    </div>
+
+    <div class="card">
+        <h3><span class="emoji">7️⃣</span> 正态分布推断</h3>
+        <p>基于正态分布的统计推断：t检验（方差未知）、卡方检验（方差）、置信区间</p>
+        <div class="card-tags">
+            <span class="tag">T-Test (σ unknown)</span><span class="tag">χ²-Test for σ²</span><span class="tag">CI for μ</span><span class="tag">CI for σ²</span>
+        </div>
+        <a href="ch7-normal-inference.html" class="btn btn-primary">进入学习 →</a>
+    </div>
+
+    <div class="card">
+        <h3><span class="emoji">9️⃣</span> 双样本推断</h3>
+        <p>比较两个总体：独立样本（等方差/不等方差）、配对样本、F检验比较方差、比较比例</p>
+        <div class="card-tags">
+            <span class="tag">Pooled T-Test</span><span class="tag">Welch's T-Test</span><span class="tag">Paired T-Test</span><span class="tag">F-Test</span><span class="tag">2-Prop Z-Test</span>
+        </div>
+        <a href="ch9-two-sample.html" class="btn btn-primary">进入学习 →</a>
+    </div>
+
+    <div class="card">
+        <h3><span class="emoji">🔟</span> 拟合优度检验</h3>
+        <p>检验数据是否来自某个分布：Pearson卡方检验、列联表独立性检验、KS检验等非参数方法</p>
+        <div class="card-tags">
+            <span class="tag">χ² GOF</span><span class="tag">Contingency Table</span><span class="tag">K-S Test</span><span class="tag">Multinomial</span>
+        </div>
+        <a href="ch10-goodness-of-fit.html" class="btn btn-primary">进入学习 →</a>
+    </div>
+
+    <div class="card">
+        <h3><span class="emoji">📈</span> 回归分析</h3>
+        <p>最小二乘法、简单线性模型、协方差与相关、双变量正态分布、推断与预测</p>
+        <div class="card-tags">
+            <span class="tag">Least Squares</span><span class="tag">Linear Model</span><span class="tag">Correlation</span><span class="tag">Bivariate Normal</span>
+        </div>
+        <a href="ch11-regression.html" class="btn btn-primary">进入学习 →</a>
+    </div>
+
+    <div class="card">
+        <h3><span class="emoji">📊</span> 方差分析 (ANOVA)</h3>
+        <p>比较多个总体均值：单因素ANOVA、多重比较（Bonferroni/Tukey）、对比检验</p>
+        <div class="card-tags">
+            <span class="tag">One-Way ANOVA</span><span class="tag">F-Test</span><span class="tag">Tukey's HSD</span><span class="tag">Contrasts</span>
+        </div>
+        <a href="ch12-anova.html" class="btn btn-primary">进入学习 →</a>
+    </div>
+
+</div>
+
+<!-- Quick Reference: 4 Key Distributions -->
+<h2 style="margin: 32px 0 16px;">🔑 四大核心分布速览</h2>
+<div class="flashcard-grid">
+    <div class="flashcard dist-normal">
+        <h4>📐 标准正态分布 N(0,1)</h4>
+        <div class="formula">$$f(z) = \frac{1}{\sqrt{2\pi}} e^{-z^2/2}$$</div>
+        <p>用于：<strong>Z检验</strong>（方差已知时的均值检验、比例检验、双样本均值差）</p>
+        <p>关键分位数：$z_{0.05} = 1.64$, $z_{0.025} = 1.96$</p>
+    </div>
+    <div class="flashcard dist-t">
+        <h4>📉 Student t分布 $t_{\nu}$</h4>
+        <div class="formula">$$T = \frac{U}{\sqrt{V/\nu}}, \quad U \sim N(0,1), \quad V \sim \chi^2_{\nu}$$</div>
+        <p>用于：<strong>T检验</strong>（方差未知时的均值检验、回归系数检验、相关系数检验）</p>
+        <p>特点：对称、厚尾、$\nu \to \infty$时趋近$N(0,1)$</p>
+    </div>
+    <div class="flashcard dist-chi">
+        <h4>📊 卡方分布 $\chi^2_{\nu}$</h4>
+        <div class="formula">$$\chi^2_{\nu} = \sum Z_i^2, \quad Z_i \sim N(0,1) \text{ iid}$$</div>
+        <p>用于：<strong>方差检验</strong>、拟合优度检验、列联表独立性检验</p>
+        <p>特点：非对称、定义域$(0, \infty)$、$E[\chi^2_{\nu}] = \nu$</p>
+    </div>
+    <div class="flashcard dist-f">
+        <h4>📈 F分布 $F_{p,q}$</h4>
+        <div class="formula">$$F = \frac{U/p}{V/q}, \quad U \sim \chi^2_p, \quad V \sim \chi^2_q$$</div>
+        <p>用于：<strong>F检验</strong>（两总体方差比较、ANOVA、回归模型显著性）</p>
+        <p>性质：$F_{p,q} = 1/F_{q,p}$; $t_q^2 = F_{1,q}$</p>
+    </div>
+</div>
+
+<!-- Learning Path -->
+<h2 style="margin: 32px 0 16px;">🛤️ 推荐学习路径</h2>
+<div class="card" style="margin-bottom:32px;">
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;padding:10px 0;">
+        <span class="tag" style="font-size:1em;padding:8px 16px;">Ch6 假设检验基础</span>
+        <span style="font-size:1.5em;color:var(--primary-light);">→</span>
+        <span class="tag" style="font-size:1em;padding:8px 16px;">Ch7 正态分布推断</span>
+        <span style="font-size:1.5em;color:var(--primary-light);">→</span>
+        <span class="tag" style="font-size:1em;padding:8px 16px;">Ch9 双样本推断</span>
+        <span style="font-size:1.5em;color:var(--primary-light);">→</span>
+        <span class="tag" style="font-size:1em;padding:8px 16px;">Ch10 拟合优度</span>
+        <span style="font-size:1.5em;color:var(--primary-light);">→</span>
+        <span class="tag" style="font-size:1em;padding:8px 16px;">Ch11 回归分析</span>
+        <span style="font-size:1.5em;color:var(--primary-light);">→</span>
+        <span class="tag" style="font-size:1em;padding:8px 16px;">Ch12 方差分析</span>
+    </div>
+</div>
+
+</main>
+
+<button id="backToTop" class="back-to-top" title="回到顶部">↑</button>
+<script src="js/app.js"></script>
+<!-- Chatbot -->
+<div id="chatbot-toggle" class="chatbot-toggle" title="学习助手">💬</div>
+<div id="chatbot-panel" class="chatbot-panel">
+  <div class="chatbot-header"><span>🤖 学习助手</span><button id="chatbot-close">✕</button></div>
+  <div id="chatbot-messages" class="chatbot-messages"></div>
+  <div id="chatbot-suggestions" class="chatbot-suggestions"></div>
+  <div class="chatbot-input-area">
+    <input id="chatbot-input" type="text" placeholder="输入你的问题..." />
+    <button id="chatbot-send">发送</button>
+  </div>
+</div>
+<script src="js/chatbot.js"></script>
+</body>
+</html>

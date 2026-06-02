@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第11章 - 回归分析 | 数理统计教程</title><link rel="stylesheet" href="css/style.css">
+<script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};</script>
+<script id="MathJax-script" async src="js/mathjax/tex-mml-chtml.js"></script></head>
+<body>
+<aside class="sidebar"><div class="sidebar-header"><h1>📊 数理统计</h1><div class="subtitle">Mathematical Statistics</div></div><nav class="sidebar-nav">
+<div class="nav-section"><div class="nav-section-title">概览</div><a href="index.html" class="nav-link"><span class="icon">🏠</span> 学习中心</a><a href="formulas.html" class="nav-link"><span class="icon">📐</span> 公式速查</a><a href="test-selection.html" class="nav-link"><span class="icon">🗺️</span> 检验选择指南</a></div>
+<div class="nav-section"><div class="nav-section-title">章节</div><a href="ch6-hypothesis-testing.html" class="nav-link"><span class="icon">6️⃣</span> 假设检验基础</a><a href="ch7-normal-inference.html" class="nav-link"><span class="icon">7️⃣</span> 正态分布推断</a><a href="ch9-two-sample.html" class="nav-link"><span class="icon">9️⃣</span> 双样本推断</a><a href="ch10-goodness-of-fit.html" class="nav-link"><span class="icon">🔟</span> 拟合优度检验</a><a href="ch11-regression.html" class="nav-link active"><span class="icon">📈</span> 回归分析</a><a href="ch12-anova.html" class="nav-link"><span class="icon">📊</span> 方差分析</a></div></nav></aside>
+<main class="main-content">
+<div class="content-header"><h1>📈 第11章：回归分析</h1><div class="meta">从散点图到预测——建模变量间的关系</div></div>
+
+<div class="objective-bar"><h3>🎯 学完本章，你将能够：</h3><ul>
+<li>用最小二乘法拟合一条回归直线</li>
+<li>理解简单线性模型的假设并进行统计推断</li>
+<li>区分置信区间(CI)和预测区间(PI)</li>
+<li>计算和解释相关系数与R²</li>
+<li>理解"回归到均值"的数学原理</li>
+<li>警惕"相关不等于因果"的常见陷阱</li></ul></div>
+
+<div class="section"><h2>11.1 高尔顿的发现：回归的起源</h2>
+
+<div class="motivation-box"><div class="mot-title">👨‍👦 父母身高能预测孩子身高吗？</div><p>19世纪末，Francis Galton研究了父母与成年子女的身高。他发现：(1)高个子父母的孩子平均也高——<strong>正向关联</strong>；(2)但极端高父母的孩子通常<strong>不如父母那么极端</strong>——他们向平均水平"回归"了。这就是"回归(Regression)"一词的由来。</p></div>
+
+<div class="intuition-box"><div class="int-title">💡 回归要回答的问题</div><p>给定X=x，Y的<strong>期望值</strong>是多少？$E(Y \mid x)$被称为<strong>回归曲线</strong>。最简单的假设：$E(Y \mid x) = \beta_0 + \beta_1 x$——一条直线。</p></div>
+</div>
+
+<div class="section"><h2>11.2 最小二乘法：找到"最好"的直线</h2>
+
+<div class="motivation-box"><div class="mot-title">🎯 什么是"最好"？</div><p>给定n个点$(x_1,y_1),\ldots,(x_n,y_n)$，无数条直线可以穿过它们附近。哪一条"最好"？</p></div>
+
+<div class="intuition-box"><div class="int-title">💡 几何直觉</div><p>衡量一条直线的好坏：看每个点到直线的<strong>垂直距离</strong>（残差$e_i = y_i - (a+bx_i)$）。好直线让所有残差"总体最小"。为什么用<strong>平方</strong>？正负不抵消 + 大误差惩罚更重 + 数学上容易求导。</p></div>
+
+<div class="derivation-box"><button class="derivation-toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')">📐 点击展开：正规方程的推导<span class="arrow">▶</span></button>
+<div class="derivation-content"><p>最小化$L(a,b)=\sum(y_i-a-bx_i)^2$。求偏导并令其为零：</p><p>$\frac{\partial L}{\partial a} = -2\sum(y_i-a-bx_i)=0 \Rightarrow na+b\sum x_i = \sum y_i$</p><p>$\frac{\partial L}{\partial b} = -2\sum x_i(y_i-a-bx_i)=0 \Rightarrow a\sum x_i+b\sum x_i^2 = \sum x_i y_i$</p><p>解这组"正规方程"得最小二乘估计。</p></div></div>
+
+<div class="thm-box"><div class="thm-title">📐 最小二乘估计</div>
+<div class="formula-box">$$b = \hat{\beta}_1 = \frac{n\sum x_i y_i - (\sum x_i)(\sum y_i)}{n\sum x_i^2 - (\sum x_i)^2}, \quad a = \hat{\beta}_0 = \bar{y} - b\bar{x}$$</div></div>
+
+<div class="key-insight"><div class="ki-label">🔑 三条重要性质</div><div class="ki-text">(1)拟合直线总经过$(\bar{x},\bar{y})$。(2)残差之和=0：$\sum e_i = 0$。(3)残差图是诊断模型是否合适的最佳工具——如果残差有模式（弯曲、漏斗形），线性模型不合适。</div></div>
+
+<h3>残差诊断</h3>
+<table class="data-table"><tr><th>残差图模式</th><th>说明</th><th>对策</th></tr>
+<tr><td>随机散布在0周围</td><td>✅ 线性模型OK</td><td>—</td></tr>
+<tr><td>弯曲/U形</td><td>关系是非线性的</td><td>考虑曲线回归或变换</td></tr>
+<tr><td>漏斗形（一端散开）</td><td>方差非常数（异方差）</td><td>加权最小二乘或变换</td></tr>
+<tr><td>个别的极端点</td><td>可能的异常值</td><td>检查数据，考虑移除</td></tr></table>
+
+<h3>曲线回归：通过变换线性化</h3>
+<table class="data-table"><tr><th>原始关系</th><th>变换</th><th>线性化形式</th></tr>
+<tr><td>$y = ae^{bx}$</td><td>取ln y</td><td>$\ln y = \ln a + bx$</td></tr>
+<tr><td>$y = ax^b$</td><td>取log y, log x</td><td>$\log y = \log a + b\log x$</td></tr>
+<tr><td>$y = \frac{L}{1+e^{a+bx}}$</td><td>取$\ln(L/y-1)$</td><td>$\ln(L/y-1) = a + bx$</td></tr></table>
+</div>
+
+<div class="section"><h2>11.3 简单线性模型：加入概率框架</h2>
+
+<div class="motivation-box"><div class="mot-title">🎯 从"拟合一条线"到"对Y建模"</div><p>最小二乘法给出了a和b，但它不告诉我们这些估计<strong>有多精确</strong>。要进行推断（检验、置信区间），需要给Y一个概率模型。</p></div>
+
+<div class="def-box"><div class="def-title">📖 简单线性模型假设</div><p>$Y_i = \beta_0 + \beta_1 x_i + \varepsilon_i$, $\varepsilon_i \sim N(0,\sigma^2)$ iid。</p><p>1. <strong>线性</strong>：$E(Y|x)=\beta_0+\beta_1 x$；2. <strong>常数方差</strong>：$Var(Y|x)=\sigma^2$；3. <strong>正态</strong>：$\varepsilon_i \sim N(0,\sigma^2)$；4. <strong>独立</strong>：$Y_i$相互独立。</p></div>
+
+<div class="thm-box"><div class="thm-title">📐 关键结果</div><p>在正态线性模型下，$\hat{\beta}_0$和$\hat{\beta}_1$的MLE就是最小二乘估计。它们服从正态分布且无偏：</p>
+<div class="formula-box">$$Var(\hat{\beta}_1) = \frac{\sigma^2}{\sum(x_i-\bar{x})^2}, \quad \hat{\beta}_1 \sim N(\beta_1, \sigma^2/SS_x)$$</div></div>
+
+<h3>斜率检验：$H_0: \beta_1 = 0$（最常用的回归检验）</h3>
+<p>$\beta_1=0$意味着X对Y<strong>没有线性效应</strong>——整条回归线是平的。</p>
+<div class="formula-box">$$T = \frac{\hat{\beta}_1}{S/\sqrt{\sum(x_i-\bar{x})^2}} \sim t_{n-2}$$</div>
+<p>其中$S^2 = SSE/(n-2) = \sum(Y_i-\hat{Y}_i)^2/(n-2)$是$\sigma^2$的无偏估计。自由度n-2因为估计了两个参数($\beta_0,\beta_1$)。</p>
+
+<div class="example-box"><div class="example-title">🚬 香烟消费与冠心病死亡率</div><p>21个国家数据。$\hat{\beta}_1=0.0601$, $S=46.707$, $SS_x=13,056,524$。</p>
+<p>$SE(\hat{\beta}_1)=46.707/\sqrt{13,056,524}=0.0129$。$t=0.0601/0.0129=\mathbf{4.65}$。$t_{0.05,19}=1.729$。</p>
+<p>4.65>1.729。P<0.001。<strong>拒绝$H_0: \beta_1=0$</strong>。香烟消费与冠心病死亡率有显著正关联。</p>
+<p style="color:var(--text-light);"><strong>但注意：</strong>这不能证明因果关系！可能是其他因素（如饮食、收入）同时影响吸烟和心脏病。</p></div>
+</div>
+
+<div class="section"><h2>11.4 置信区间 vs 预测区间：一个关键区别</h2>
+
+<div class="key-insight"><div class="ki-label">🔑 均值 vs 个体——两个不同的不确定性</div><div class="ki-text">均值响应CI：估计"所有x=某值的人的平均Y"——只有估计回归线的不确定性。预测区间PI：预测"某一个x=某值的人的Y"——多了个体随机变异。</div></div>
+
+<table class="compare-table"><tr><th></th><th>均值响应 E(Y|x)</th><th>未来个体观测 Y</th></tr>
+<tr><td><strong>点估计</strong></td><td>$\hat{y} = \hat{\beta}_0 + \hat{\beta}_1 x$</td><td>$\hat{y} = \hat{\beta}_0 + \hat{\beta}_1 x$</td></tr>
+<tr><td><strong>区间</strong></td><td>$\hat{y} \pm t_{\alpha/2,n-2} \cdot S\sqrt{\frac{1}{n}+\frac{(x-\bar{x})^2}{SS_x}}$</td><td>$\hat{y} \pm t_{\alpha/2,n-2} \cdot S\sqrt{1+\frac{1}{n}+\frac{(x-\bar{x})^2}{SS_x}}$</td></tr>
+<tr><td><strong>宽度</strong></td><td>较窄</td><td>较宽（多了"+1"）</td></tr>
+<tr><td><strong>最窄处</strong></td><td>$x=\bar{x}$时最窄</td><td>$x=\bar{x}$时最窄</td></tr></table>
+
+<div class="selfcheck-box"><div class="sc-question" onclick="this.nextElementSibling.classList.toggle('show')">🤔 为什么预测区间比置信区间多一个"+1"？</div><div class="sc-answer"><p>$Var(\hat{y}_{new} - \hat{y}) = Var(Y_{new}) + Var(\hat{y}) = \sigma^2 + \sigma^2(\frac{1}{n}+\frac{(x-\bar{x})^2}{SS_x})$。$\sigma^2$来自新的随机误差，$\sigma^2(\cdots)$来自估计回归线的不确定性。取平方根就是那个"+1"的来源。</p></div></div>
+</div>
+
+<div class="section"><h2>11.5 相关分析：从回归到关联</h2>
+
+<div class="def-box"><div class="def-title">📖 Pearson相关系数</div><p>$\rho = \frac{Cov(X,Y)}{\sigma_X \sigma_Y} \in [-1, 1]$。$r$是$\rho$的样本估计。$t = r\sqrt{n-2}/\sqrt{1-r^2} \sim t_{n-2}$检验$\rho=0$。</p></div>
+
+<div class="def-box"><div class="def-title">📖 $R^2$——决定系数</div><p>$R^2 = 1 - SSE/SSTOT$ = 被回归解释的变异比例。$R^2=0.64$意味着64%的Y变异可被X解释。</p></div>
+
+<div class="pitfall-inline"><div class="pit-title">⚠️ 如何（不）解释相关系数</div><p>1. 大|r|≠因果关系（冰淇淋销量和溺水都因夏天而高）<br>2. 小|r|≠没有关系（可能只是非线性——完美抛物线$Y=X^2$的r≈0！）<br>3. r对异常值极敏感——一个极端点可以彻底改变r<br>4. <strong>先画散点图，再解释r！</strong></p></div>
+</div>
+
+<div class="section"><h2>11.6 双变量正态分布：回归的理论基础</h2>
+<p>5参数$(\mu_X,\mu_Y,\sigma_X^2,\sigma_Y^2,\rho)$完全描述(X,Y)的联合分布。关键性质：</p>
+<div class="formula-box">$$E(Y \mid x) = \mu_Y + \rho\frac{\sigma_Y}{\sigma_X}(x-\mu_X) = \beta_0 + \beta_1 x$$</div>
+<p>条件期望是线性的！这解释了为什么简单线性回归在正态数据下是"正确"的模型。</p>
+
+<div class="chapter-summary"><h2>📋 本章总结</h2><div class="summary-grid">
+<div class="summary-item"><strong>最小二乘</strong><br>$b=\frac{n\sum xy-(\sum x)(\sum y)}{n\sum x^2-(\sum x)^2}$, $a=\bar{y}-b\bar{x}$</div>
+<div class="summary-item"><strong>斜率检验</strong><br>$T=\hat{\beta}_1/(S/\sqrt{SS_x}) \sim t_{n-2}$</div>
+<div class="summary-item"><strong>CI vs PI</strong><br>PI多了"+1"——个体预测比均值估计更难</div>
+<div class="summary-item"><strong>$R^2$</strong><br>被X解释的Y变异比例，$R^2=r^2$（简单回归中）</div>
+<div class="summary-item"><strong>相关≠因果</strong><br>先画散点图，谨慎解读，永远不声称因果关系</div>
+<div class="summary-item"><strong>回归到均值</strong><br>$E(Y|x)-\mu=\rho(x-\mu)$；$0<\rho<1$时极端值向均值回归</div>
+</div></div>
+
+<p style="text-align:center;margin:40px 0 20px;"><a href="ch10-goodness-of-fit.html" class="btn btn-outline">← 第10章</a>&nbsp;&nbsp;<a href="ch12-anova.html" class="btn btn-primary">第12章：方差分析 →</a></p>
+</main>
+<button id="backToTop" class="back-to-top" title="回到顶部">↑</button><script src="js/app.js"></script>
+<div id="chatbot-toggle" class="chatbot-toggle" title="学习助手">💬</div><div id="chatbot-panel" class="chatbot-panel"><div class="chatbot-header"><span>🤖 学习助手</span><button id="chatbot-close">✕</button></div><div id="chatbot-messages" class="chatbot-messages"></div><div id="chatbot-suggestions" class="chatbot-suggestions"></div><div class="chatbot-input-area"><input id="chatbot-input" type="text" placeholder="输入你的问题..." /><button id="chatbot-send">发送</button></div></div>
+<script src="js/chatbot.js"></script>
+</body></html>

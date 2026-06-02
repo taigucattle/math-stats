@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>检验选择指南 | 数理统计</title>
+<link rel="stylesheet" href="css/style.css">
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [["$", "$"], ["\(", "\)"]],
+    displayMath: [["$$", "$$"], ["\[", "\]"]]
+  },
+  options: {
+    skipHtmlTags: ["script", "noscript", "style", "textarea", "pre"]
+  }
+};
+</script>
+<script id="MathJax-script" async src="js/mathjax/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<aside class="sidebar">
+    <div class="sidebar-header"><h1>📊 数理统计</h1><div class="subtitle">Mathematical Statistics</div></div>
+    <nav class="sidebar-nav">
+        <div class="nav-section"><div class="nav-section-title">概览</div>
+            <a href="index.html" class="nav-link"><span class="icon">🏠</span> 学习中心</a>
+            <a href="formulas.html" class="nav-link"><span class="icon">📐</span> 公式速查</a>
+            <a href="test-selection.html" class="nav-link active"><span class="icon">🗺️</span> 检验选择指南</a>
+        </div>
+        <div class="nav-section"><div class="nav-section-title">章节</div>
+            <a href="ch6-hypothesis-testing.html" class="nav-link"><span class="icon">6️⃣</span> 假设检验基础</a>
+            <a href="ch7-normal-inference.html" class="nav-link"><span class="icon">7️⃣</span> 正态分布推断</a>
+            <a href="ch9-two-sample.html" class="nav-link"><span class="icon">9️⃣</span> 双样本推断</a>
+            <a href="ch10-goodness-of-fit.html" class="nav-link"><span class="icon">🔟</span> 拟合优度检验</a>
+            <a href="ch11-regression.html" class="nav-link"><span class="icon">📈</span> 回归分析</a>
+            <a href="ch12-anova.html" class="nav-link"><span class="icon">📊</span> 方差分析</a>
+        </div>
+    </nav>
+</aside>
+
+<main class="main-content">
+
+<div class="content-header">
+    <h1>🗺️ 检验选择指南 (Test Selection Guide)</h1>
+    <div class="meta">面对一个统计问题，应该用哪种检验？—— 交互式决策树</div>
+</div>
+
+<div class="tabs">
+    <button class="tab-btn active" data-tab="tab-tree">🌳 决策树</button>
+    <button class="tab-btn" data-tab="tab-table">📊 对照表</button>
+    <button class="tab-btn" data-tab="tab-flow">🔀 流程图</button>
+</div>
+
+<div class="tab-contents">
+
+<!-- ===== DECISION TREE ===== -->
+<div class="tab-content active" id="tab-tree">
+
+    <div class="section">
+        <h2>问题一：你要检验什么？</h2>
+
+        <!-- Branch 1: Mean -->
+        <div class="card" style="margin:16px 0;">
+            <h3>📐 检验均值 (Mean) → 往下看</h3>
+
+            <div style="margin-left:20px;">
+                <p class="tree-question">Q1: 几个总体？</p>
+
+                <div class="tree-node">
+                    <p><strong>1个总体 (One Sample)</strong></p>
+                    <p class="tree-question">Q2: 总体方差 $\sigma^2$ 已知吗？</p>
+                    <div class="tree-node">
+                        <p><strong>已知 → Z检验</strong> (Ch6.2)</p>
+                        <p class="tree-answer">$Z = (\bar{Y}-\mu_0)/(\sigma/\sqrt{n}) \sim N(0,1)$</p>
+                    </div>
+                    <div class="tree-node">
+                        <p><strong>未知 → T检验</strong> (Ch7)</p>
+                        <p class="tree-answer">$T = (\bar{Y}-\mu_0)/(S/\sqrt{n}) \sim t_{n-1}$</p>
+                    </div>
+                </div>
+
+                <div class="tree-node">
+                    <p><strong>2个总体 (Two Samples)</strong></p>
+                    <p class="tree-question">Q2: 样本是否配对（相关）？</p>
+                    <div class="tree-node">
+                        <p><strong>配对/相关 → 配对T检验</strong> (Ch9 Case 4)</p>
+                        <p class="tree-answer">$D=X-Y;\ T=\bar{D}/(S_d/\sqrt{n}) \sim t_{n-1}$</p>
+                    </div>
+                    <div class="tree-node">
+                        <p><strong>独立</strong></p>
+                        <p class="tree-question">Q3: 总体方差 $\sigma^2$ 已知吗？</p>
+                        <div class="tree-node">
+                            <p><strong>已知 → Z检验</strong> (Ch9 Case 1)</p>
+                            <p class="tree-answer">$Z=(\bar{X}-\bar{Y})/\sqrt{\sigma^2_x/n+\sigma^2_y/m} \sim N(0,1)$</p>
+                        </div>
+                        <div class="tree-node">
+                            <p><strong>未知</strong></p>
+                            <p class="tree-question">Q4: 两组方差相等吗？</p>
+                            <div class="tree-node">
+                                <p><strong>相等 → Pooled T检验</strong> (Ch9 Case 2)</p>
+                                <p class="tree-answer">$S^2_p=((n-1)S^2_x+(m-1)S^2_y)/(n+m-2);\ T \sim t_{n+m-2}$</p>
+                            </div>
+                            <div class="tree-node">
+                                <p><strong>不等 → Welch's T检验</strong> (Ch9 Case 3)</p>
+                                <p class="tree-answer">$T \sim t_{\nu}$, $\nu$由Welch-Satterthwaite公式估计</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tree-node">
+                    <p><strong>$k \geq 2$ 个总体 (Multiple Samples)</strong></p>
+                    <p><strong>→ 单因素ANOVA</strong> (Ch12)</p>
+                    <p class="tree-answer">$F = MSTR/MSE \sim F_{k-1,n-k}$</p>
+                    <p class="tree-answer">若拒绝$H_0$，用Tukey's HSD或Bonferroni进行多重比较</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Branch 2: Variance -->
+        <div class="card" style="margin:16px 0;">
+            <h3>📊 检验方差 (Variance)</h3>
+            <div style="margin-left:20px;">
+                <div class="tree-node">
+                    <p><strong>1个总体 → $\chi^2$检验</strong> (Ch7)</p>
+                    <p class="tree-answer">$\chi^2 = (n-1)S^2/\sigma^2_0 \sim \chi^2_{n-1}$</p>
+                </div>
+                <div class="tree-node">
+                    <p><strong>2个总体 → F检验</strong> (Ch9)</p>
+                    <p class="tree-answer">$F = S^2_x/S^2_y \sim F_{n-1,m-1}$（可直接检验等方差假设）</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Branch 3: Proportion -->
+        <div class="card" style="margin:16px 0;">
+            <h3>🎲 检验比例 (Proportion)</h3>
+            <div style="margin-left:20px;">
+                <div class="tree-node">
+                    <p><strong>1个总体 → 单比例Z检验</strong> (Ch6.3)</p>
+                    <p class="tree-answer">$Z = (\hat{p}-p_0)/\sqrt{p_0(1-p_0)/n} \approx N(0,1)$</p>
+                </div>
+                <div class="tree-node">
+                    <p><strong>2个总体 → 双比例Z检验</strong> (Ch9)</p>
+                    <p class="tree-answer">$Z = (\hat{p}_x-\hat{p}_y)/\sqrt{\hat{p}(1-\hat{p})(1/n+1/m)} \approx N(0,1)$</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Branch 4: Distribution -->
+        <div class="card" style="margin:16px 0;">
+            <h3>📈 检验分布本身 (Distribution/Goodness-of-Fit)</h3>
+            <div style="margin-left:20px;">
+                <div class="tree-node">
+                    <p><strong>离散/分类数据 → $\chi^2$拟合优度检验</strong> (Ch10)</p>
+                    <p class="tree-answer">$D = \sum (O-E)^2/E \sim \chi^2_{t-1-s}$</p>
+                </div>
+                <div class="tree-node">
+                    <p><strong>连续数据 → KS检验 / Cramér-von Mises / Anderson-Darling</strong> (Ch10)</p>
+                </div>
+                <div class="tree-node">
+                    <p><strong>两个分类变量独立性 → 列联表$\chi^2$检验</strong> (Ch10)</p>
+                    <p class="tree-answer">$D_2 \sim \chi^2_{(r-1)(c-1)}$</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Branch 5: Relationship -->
+        <div class="card" style="margin:16px 0;">
+            <h3>🔗 检验变量间关系 (Relationship/Association)</h3>
+            <div style="margin-left:20px;">
+                <div class="tree-node">
+                    <p><strong>线性回归斜率 → T检验 $\beta_1=0$</strong> (Ch11)</p>
+                    <p class="tree-answer">$T = \hat{\beta}_1/(S/\sqrt{SS_x}) \sim t_{n-2}$</p>
+                </div>
+                <div class="tree-node">
+                    <p><strong>相关系数 → T检验 $\rho=0$</strong> (Ch11)</p>
+                    <p class="tree-answer">$T = R\sqrt{n-2}/\sqrt{1-R^2} \sim t_{n-2}$</p>
+                </div>
+                <div class="tree-node">
+                    <p><strong>整体回归显著性 → ANOVA F检验</strong> (Ch11)</p>
+                    <p class="tree-answer">$F = MSR/MSE \sim F_{1,n-2}$（等价于斜率t检验的平方）</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== COMPARISON TABLE ===== -->
+<div class="tab-content" id="tab-table">
+    <h2>全部检验方法对照表</h2>
+    <div class="table-wrap">
+    <table class="compare-table">
+        <tr>
+            <th>你要检验…</th><th>样本</th><th>条件</th><th>检验方法</th><th>检验统计量</th><th>分布</th><th>章节</th>
+        </tr>
+        <tr><td rowspan="3"><strong>均值 $\mu$</strong></td>
+            <td>1组</td><td>$\sigma$已知</td><td>Z检验</td><td>$Z=(\bar{Y}-\mu_0)/(\sigma/\sqrt{n})$</td><td>$N(0,1)$</td><td>6.2</td></tr>
+        <tr><td>1组</td><td>$\sigma$未知</td><td>T检验</td><td>$T=(\bar{Y}-\mu_0)/(S/\sqrt{n})$</td><td>$t_{n-1}$</td><td>7</td></tr>
+        <tr><td>2组配对</td><td>$\sigma$未知</td><td>配对T</td><td>$T=\bar{D}/(S_d/\sqrt{n})$</td><td>$t_{n-1}$</td><td>9 Case4</td></tr>
+        <tr><td rowspan="3"><strong>均值差 $\mu_x-\mu_y$</strong></td>
+            <td>2组独立</td><td>$\sigma$已知</td><td>Z检验</td><td>$Z=(\bar{X}-\bar{Y})/\sqrt{\sigma^2_x/n+\sigma^2_y/m}$</td><td>$N(0,1)$</td><td>9 Case1</td></tr>
+        <tr><td>2组独立</td><td>$\sigma^2$相等未知</td><td>Pooled T</td><td>$T=(\bar{X}-\bar{Y})/(S_p\sqrt{1/n+1/m})$</td><td>$t_{n+m-2}$</td><td>9 Case2</td></tr>
+        <tr><td>2组独立</td><td>$\sigma^2$不等未知</td><td>Welch T</td><td>$T=(\bar{X}-\bar{Y})/\sqrt{S^2_x/n+S^2_y/m}$</td><td>$t_{\nu}$</td><td>9 Case3</td></tr>
+        <tr><td><strong>多组均值</strong></td><td>$k \geq 2$组</td><td>等方差</td><td>ANOVA F</td><td>$F=MSTR/MSE$</td><td>$F_{k-1,n-k}$</td><td>12</td></tr>
+        <tr><td rowspan="2"><strong>方差 $\sigma^2$</strong></td>
+            <td>1组</td><td>—</td><td>$\chi^2$检验</td><td>$\chi^2=(n-1)S^2/\sigma^2_0$</td><td>$\chi^2_{n-1}$</td><td>7</td></tr>
+        <tr><td>2组</td><td>—</td><td>F检验</td><td>$F=S^2_x/S^2_y$</td><td>$F_{n-1,m-1}$</td><td>9</td></tr>
+        <tr><td rowspan="2"><strong>比例 $p$</strong></td>
+            <td>1组</td><td>大样本</td><td>单比例Z</td><td>$Z=(\hat{p}-p_0)/\sqrt{p_0(1-p_0)/n}$</td><td>$\approx N(0,1)$</td><td>6.3</td></tr>
+        <tr><td>2组</td><td>大样本</td><td>双比例Z</td><td>$Z=(\hat{p}_x-\hat{p}_y)/\sqrt{\hat{p}(1-\hat{p})(1/n+1/m)}$</td><td>$\approx N(0,1)$</td><td>9</td></tr>
+        <tr><td rowspan="2"><strong>分布</strong></td>
+            <td>—</td><td>离散/分组</td><td>$\chi^2$ GOF</td><td>$D=\sum (O-E)^2/E$</td><td>$\chi^2_{t-1-s}$</td><td>10</td></tr>
+        <tr><td>—</td><td>连续</td><td>KS检验</td><td>$D_n=\sqrt{n}\cdot\sup|F_n-F_0|$</td><td>KS分布</td><td>10</td></tr>
+        <tr><td><strong>独立性</strong></td><td>2分类变量</td><td>—</td><td>列联表$\chi^2$</td><td>$D_2=\sum (O-\hat{E})^2/\hat{E}$</td><td>$\chi^2_{(r-1)(c-1)}$</td><td>10</td></tr>
+        <tr><td rowspan="2"><strong>线性关系</strong></td>
+            <td>斜率</td><td>—</td><td>T检验</td><td>$T=\hat{\beta}_1/(S/\sqrt{SS_x})$</td><td>$t_{n-2}$</td><td>11</td></tr>
+        <tr><td>相关系数</td><td>—</td><td>T检验</td><td>$T=R\sqrt{n-2}/\sqrt{1-R^2}$</td><td>$t_{n-2}$</td><td>11</td></tr>
+    </table>
+    </div>
+</div>
+
+<!-- ===== FLOW CHART ===== -->
+	<div class="tab-content" id="tab-flow">
+	    <div class="section">
+	        <h2>简化流程图：快速定位正确的检验</h2>
+
+	        <div class="flowchart">
+	            <div class="flow-row center">
+	                <div class="flow-box flow-start">开始：你要检验什么？</div>
+	            </div>
+	            <div class="flow-connector down-one center"></div>
+	            <div class="flow-row three-col">
+	                <div class="flow-col">
+	                    <div class="flow-box flow-category">中心位置<br><small>均值 / 比例</small></div>
+	                    <div class="flow-connector down-one"></div>
+	                    <div class="flow-row two-col">
+	                        <div class="flow-col">
+	                            <div class="flow-box flow-question">1组？</div>
+	                            <div class="flow-leaves">
+	                                <div class="flow-leaf">μ,σ已知 → <strong>Z检验</strong></div>
+	                                <div class="flow-leaf">μ,σ未知 → <strong>T检验</strong></div>
+	                                <div class="flow-leaf">p → <strong>Z检验</strong></div>
+	                            </div>
+	                        </div>
+	                        <div class="flow-col">
+	                            <div class="flow-box flow-question">2组？</div>
+	                            <div class="flow-leaves">
+	                                <div class="flow-leaf"><strong>配对</strong> → 配对T</div>
+	                                <div class="flow-leaf"><strong>独立</strong>：</div>
+	                                <div class="flow-leaf flow-sub">σ²已知 → Z</div>
+	                                <div class="flow-leaf flow-sub">σ²等 → Pooled T</div>
+	                                <div class="flow-leaf flow-sub">σ²不等 → Welch T</div>
+	                                <div class="flow-leaf flow-sub">p → 双比例Z</div>
+	                            </div>
+	                        </div>
+	                    </div>
+	                </div>
+	                <div class="flow-col">
+	                    <div class="flow-box flow-category">离散程度<br><small>方差</small></div>
+	                    <div class="flow-connector down-one"></div>
+	                    <div class="flow-row two-col">
+	                        <div class="flow-col">
+	                            <div class="flow-box flow-question">1组？</div>
+	                            <div class="flow-leaves"><div class="flow-leaf">→ <strong>χ²检验</strong></div></div>
+	                        </div>
+	                        <div class="flow-col">
+	                            <div class="flow-box flow-question">2组？</div>
+	                            <div class="flow-leaves"><div class="flow-leaf">→ <strong>F检验</strong></div></div>
+	                        </div>
+	                    </div>
+	                </div>
+	                <div class="flow-col">
+	                    <div class="flow-box flow-category">分布/关系<br><small>分布形式 / 相关性</small></div>
+	                    <div class="flow-connector down-one"></div>
+	                    <div class="flow-row two-col">
+	                        <div class="flow-col">
+	                            <div class="flow-box flow-question">分布检验</div>
+	                            <div class="flow-leaves">
+	                                <div class="flow-leaf">离散 → <strong>χ² GOF</strong></div>
+	                                <div class="flow-leaf">连续 → <strong>KS检验</strong></div>
+	                                <div class="flow-leaf">独立 → <strong>列联表χ²</strong></div>
+	                            </div>
+	                        </div>
+	                        <div class="flow-col">
+	                            <div class="flow-box flow-question">关联检验</div>
+	                            <div class="flow-leaves">
+	                                <div class="flow-leaf">回归 → <strong>T<sub>n-2</sub></strong></div>
+	                                <div class="flow-leaf">相关 → <strong>T<sub>n-2</sub></strong></div>
+	                            </div>
+	                        </div>
+	                    </div>
+	                </div>
+	            </div>
+	            <div class="flow-connector down-one center"></div>
+	            <div class="flow-row center">
+	                <div class="flow-col">
+	                    <div class="flow-box flow-question">k ≥ 2 组？</div>
+	                    <div class="flow-connector down-one"></div>
+	                    <div class="flow-box flow-end">→ ANOVA F 检验</div>
+	                </div>
+	            </div>
+	        </div>
+	    </div>
+	</div>
+</div>
+
+<div class="section" style="margin-top:32px;">
+    <h2>💡 实用提示</h2>
+    <div class="card">
+        <ol style="margin-left:20px;line-height:2.2;">
+            <li><strong>先确认参数类型：</strong>均值($\mu$)、方差($\sigma^2$)、比例($p$)、还是分布本身？</li>
+            <li><strong>确认样本结构：</strong>单样本？双样本独立？配对？多样本？</li>
+            <li><strong>方差已知/未知：</strong>决定用Z还是T（或其变体）</li>
+            <li><strong>数据是连续还是分类：</strong>连续→t/F/KS；分类→$\chi^2$</li>
+            <li><strong>大样本近似：</strong>$n>30$时$t \approx N(0,1)$；比例检验需要$np \geq 5$, $n(1-p) \geq 5$</li>
+            <li><strong>多重比较：</strong>ANOVA显著后用Tukey HSD或Bonferroni校正</li>
+            <li><strong>记住：</strong>$t^2=F_{1,\nu}$；$Z^2=\chi^2_1$；F检验总与t检验有深层联系</li>
+        </ol>
+    </div>
+</div>
+
+<p style="text-align:center;margin:40px 0 20px;">
+    <a href="formulas.html" class="btn btn-outline">← 公式速查表</a>
+    &nbsp;&nbsp;
+    <a href="index.html" class="btn btn-primary">🏠 回到学习中心</a>
+</p>
+
+</main>
+
+<button id="backToTop" class="back-to-top" title="回到顶部">↑</button>
+<script src="js/app.js"></script>
+<!-- Chatbot -->
+<div id="chatbot-toggle" class="chatbot-toggle" title="学习助手">💬</div>
+<div id="chatbot-panel" class="chatbot-panel">
+  <div class="chatbot-header"><span>🤖 学习助手</span><button id="chatbot-close">✕</button></div>
+  <div id="chatbot-messages" class="chatbot-messages"></div>
+  <div id="chatbot-suggestions" class="chatbot-suggestions"></div>
+  <div class="chatbot-input-area">
+    <input id="chatbot-input" type="text" placeholder="输入你的问题..." />
+    <button id="chatbot-send">发送</button>
+  </div>
+</div>
+<script src="js/chatbot.js"></script>
+</body>
+</html>

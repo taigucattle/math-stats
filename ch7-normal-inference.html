@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第7章 - 正态分布推断 | 数理统计教程</title><link rel="stylesheet" href="css/style.css">
+<script>MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};</script>
+<script id="MathJax-script" async src="js/mathjax/tex-mml-chtml.js"></script></head>
+<body>
+<aside class="sidebar"><div class="sidebar-header"><h1>📊 数理统计</h1><div class="subtitle">Mathematical Statistics</div></div><nav class="sidebar-nav">
+<div class="nav-section"><div class="nav-section-title">概览</div><a href="index.html" class="nav-link"><span class="icon">🏠</span> 学习中心</a><a href="formulas.html" class="nav-link"><span class="icon">📐</span> 公式速查</a><a href="test-selection.html" class="nav-link"><span class="icon">🗺️</span> 检验选择指南</a></div>
+<div class="nav-section"><div class="nav-section-title">章节</div><a href="ch6-hypothesis-testing.html" class="nav-link"><span class="icon">6️⃣</span> 假设检验基础</a><a href="ch7-normal-inference.html" class="nav-link active"><span class="icon">7️⃣</span> 正态分布推断</a><a href="ch9-two-sample.html" class="nav-link"><span class="icon">9️⃣</span> 双样本推断</a><a href="ch10-goodness-of-fit.html" class="nav-link"><span class="icon">🔟</span> 拟合优度检验</a><a href="ch11-regression.html" class="nav-link"><span class="icon">📈</span> 回归分析</a><a href="ch12-anova.html" class="nav-link"><span class="icon">📊</span> 方差分析</a></div></nav></aside>
+<main class="main-content">
+<div class="content-header"><h1>7️⃣ 第7章：基于正态分布的推断</h1><div class="meta">当方差未知时——Student t分布登场</div></div>
+
+<div class="objective-bar"><h3>🎯 学完本章，你将能够：</h3><ul>
+<li>理解为什么方差未知时不能继续用Z检验</li>
+<li>掌握t分布的定义、性质和历史由来</li>
+<li>用T检验替代Z检验进行均值的假设检验和区间估计</li>
+<li>用χ²检验对总体方差进行推断</li>
+<li>理解T检验的稳健性——正态假设不满足时还能不能用？</li></ul></div>
+
+<div class="section"><h2>7.1 Z检验的致命缺陷：σ几乎永远未知</h2>
+
+<div class="motivation-box"><div class="mot-title">🎯 回到汽油里程问题——但这次方差未知</div><p>第6章我们假设σ=2.4是<strong>已知的</strong>。但现实中，如果添加剂是全新的，谁能提前知道使用它之后里程的标准差？σ几乎永远<strong>未知</strong>。</p><p>自然想法：用样本标准差S替换σ。检验统计量变成 $T = (\bar{Y}-\mu_0)/(S/\sqrt{n})$。但它还服从N(0,1)吗？</p></div>
+
+<div class="intuition-box"><div class="int-title">💡 S是随机变量——引入了额外的不确定性</div><p>σ是固定常数，但S随样本变化。用S代替σ相当于在分母中引入了一个<strong>随机波动</strong>：有时候S偏小→T偏大→更容易错误拒绝H₀；有时候S偏大→T偏小→更难检测真实效应。这种额外不确定性使得T的分布比N(0,1)<strong>更"胖尾"</strong>——极端值更可能出现。</p></div>
+
+<div class="key-insight"><div class="ki-label">🔑 核心认识</div><div class="ki-text">用S替代σ后，检验统计量的分布从N(0,1)变为Student t分布。这是统计推断史上最重要的发现之一。</div></div>
+</div>
+
+<div class="narrative-transition">让我们认识这个新分布——它的诞生背后有一个精彩的故事。</div>
+
+<div class="section"><h2>7.2 Student's t分布</h2>
+
+<div class="intuition-box"><div class="int-title">🍺 啤酒厂里的统计学革命</div><p>1908年，William Sealy Gosset在爱尔兰Guinness啤酒厂工作。他需要分析小样本的啤酒质量数据——通常只有3-5个观测值——但Z检验在大样本下才可靠。他推导出了一个新的分布来处理小样本问题。<strong>公司禁止员工发表论文</strong>（怕泄露商业机密），于是他化名<strong>"Student"</strong>发表。R.A. Fisher后来称其为"Student's t分布"。</p></div>
+
+<div class="def-box"><div class="def-title">📖 t分布的定义</div><p>设$U \sim N(0,1)$, $V \sim \chi^2_\nu$, U和V独立。则：</p>
+<div class="formula-box">$$T = \frac{U}{\sqrt{V/\nu}} \sim t_\nu$$</div><p>称为自由度为ν的<strong>Student t分布</strong>。ν越大，t越接近N(0,1)。</p></div>
+
+<h3>t分布的四个关键性质</h3>
+<table class="data-table"><tr><th>性质</th><th>描述</th><th>直觉</th></tr>
+<tr><td><strong>1. 对称性</strong></td><td>PDF关于0对称</td><td>与正态一样，正负偏差等可能</td></tr>
+<tr><td><strong>2. 厚尾</strong></td><td>尾部比N(0,1)更厚</td><td>S的随机波动导致更多极端值</td></tr>
+<tr><td><strong>3. 矩</strong></td><td>$E[T]=0$(ν>1), $Var(T)=\nu/(\nu-2)$(ν>2)</td><td>方差>1（正态方差=1），反映额外不确定性</td></tr>
+<tr><td><strong>4. 渐近正态</strong></td><td>ν→∞时$t_\nu \to N(0,1)$</td><td>大样本下S≈σ，t≈Z。ν>30可用正态近似</td></tr></table>
+
+<div class="thm-box"><div class="thm-title">📐 关键定理：为什么T统计量服从t分布？</div><p>设$Y_i \sim N(\mu,\sigma^2)$ iid。$\bar{Y} \sim N(\mu,\sigma^2/n)$，$(n-1)S^2/\sigma^2 \sim \chi^2_{n-1}$，且两者独立。因此：</p>
+<div class="formula-box">$$T = \frac{\bar{Y}-\mu}{S/\sqrt{n}} = \frac{(\bar{Y}-\mu)/(\sigma/\sqrt{n})}{\sqrt{\frac{(n-1)S^2/\sigma^2}{n-1}}} = \frac{N(0,1)}{\sqrt{\chi^2_{n-1}/(n-1)}} \sim t_{n-1}$$</div></div>
+</div>
+
+<div class="section"><h2>7.3 T检验：方差未知时的均值检验</h2>
+
+<div class="concept-flow">
+<div class="concept-step"><h4>与Z检验的唯一区别：用什么分布找临界值</h4><p>Z检验用N(0,1)表，T检验用$t_{n-1}$表。其他完全一样——同样的五步法、同样的P值逻辑。</p></div></div>
+
+<table class="compare-table"><tr><th>H₁方向</th><th>拒绝域(α)</th><th>P值</th></tr>
+<tr><td>$H_1: \mu > \mu_0$</td><td>$t \geq t_{\alpha,n-1}$</td><td>$P(T_{n-1} > t)$</td></tr>
+<tr><td>$H_1: \mu < \mu_0$</td><td>$t \leq -t_{\alpha,n-1}$</td><td>$P(T_{n-1} < t)$</td></tr>
+<tr><td>$H_1: \mu \neq \mu_0$</td><td>$|t| \geq t_{\alpha/2,n-1}$</td><td>$2P(T_{n-1} > |t|)$</td></tr></table>
+
+<div class="example-box"><div class="example-title">🔢 汽油里程（方差未知版）</div><p>n=30, ȳ=26.3, <strong>s=2.5</strong>（注意：σ未知，只有s）。$H_0: \mu=25.0$ vs $H_1: \mu>25.0$, α=0.05。</p>
+<p>$t = (26.3-25.0)/(2.5/\sqrt{30}) = 1.3/0.456 = \mathbf{2.85}$。$t_{0.05,29} = 1.699$。</p>
+<p>2.85 > 1.699。P值 = $P(T_{29} > 2.85) < 0.005$。<strong>拒绝H₀</strong>。</p>
+<p style="color:var(--text-light);">对比Z检验版（z=2.97）：T值略小，因为s=2.5 > σ=2.4。s更大的样本变异需要更强的证据才能拒绝H₀。但结论一致。</p></div>
+
+<div class="selfcheck-box"><div class="sc-question" onclick="this.nextElementSibling.classList.toggle('show')">🤔 n=5和n=100时，T检验和Z检验的临界值差异有多大？</div><div class="sc-answer"><p>n=5时：$t_{0.025,4}=2.776$，$z_{0.025}=1.96$——差异巨大！用Z检验会严重低估不确定性。<br>n=100时：$t_{0.025,99} \approx 1.984$，$z_{0.025}=1.96$——几乎一样。这就是为什么n>30时可以用正态近似。</p></div></div>
+</div>
+
+<div class="section"><h2>7.4 T检验的稳健性：正态假设有多重要？</h2>
+
+<div class="motivation-box"><div class="mot-title">🎯 如果数据不是正态的，T检验还能用吗？</div><p>t分布的推导假设数据来自正态分布。但现实中数据往往不是精确正态的。</p></div>
+
+<div class="key-insight"><div class="ki-label">✅ 好消息</div><div class="ki-text">T检验对偏离正态性具有稳健性(Robustness)——只要分布不太偏斜且样本量不太小。</div></div>
+
+<p><strong>为什么？</strong>由中心极限定理(CLT)，$\bar{Y}$的分布随n增大趋近正态（不管原始分布是什么）。Slutsky定理保证$S \xrightarrow{p} \sigma$。因此$T = (\bar{Y}-\mu)/(S/\sqrt{n}) \xrightarrow{d} N(0,1)$。大样本下不需要正态假设！</p>
+
+<table class="data-table"><tr><th>情况</th><th>建议</th></tr>
+<tr><td>n > 30, 分布不太偏</td><td>T检验完全OK</td></tr>
+<tr><td>n > 15, 分布近似对称</td><td>T检验基本OK</td></tr>
+<tr><td>n很小, 分布很偏</td><td>考虑非参数方法（Wilcoxon秩和检验）</td></tr></table>
+</div>
+
+<div class="section"><h2>7.5 χ²检验：关于方差的推断</h2>
+
+<div class="motivation-box"><div class="mot-title">🎯 样本方差的波动有多大？</div><p>除了均值，我们经常需要检验方差。例如：新工艺是否降低了产品质量的波动？</p></div>
+
+<div class="thm-box"><div class="thm-title">📐 卡方分布与样本方差</div><p>对正态样本：$(n-1)S^2/\sigma^2 = \sum(Y_i-\bar{Y})^2/\sigma^2 \sim \chi^2_{n-1}$</p>
+<p>检验$H_0: \sigma^2 = \sigma^2_0$时：$\chi^2 = (n-1)S^2/\sigma^2_0 \sim \chi^2_{n-1}$（在H₀下）</p></div>
+
+<table class="compare-table"><tr><th>H₁</th><th>拒绝域(α)</th><th>注意</th></tr>
+<tr><td>$\sigma^2 > \sigma^2_0$</td><td>$\chi^2 \geq \chi^2_{1-\alpha,n-1}$</td><td>右上尾</td></tr>
+<tr><td>$\sigma^2 < \sigma^2_0$</td><td>$\chi^2 \leq \chi^2_{\alpha,n-1}$</td><td>左下尾</td></tr>
+<tr><td>$\sigma^2 \neq \sigma^2_0$</td><td>$\chi^2 \leq \chi^2_{\alpha/2}$ 或 $\chi^2 \geq \chi^2_{1-\alpha/2}$</td><td>⚠️两个临界值不对称！</td></tr></table>
+
+<div class="pitfall-inline"><div class="pit-title">⚠️ χ²分布不对称！</div><p>双侧检验需要两个不同的临界值：$\chi^2_{\alpha/2,n-1}$（左下）和$\chi^2_{1-\alpha/2,n-1}$（右上）。它们不互为相反数——因为卡方分布定义域是$(0,\infty)$且不对称。</p></div>
+
+<div class="example-box"><div class="example-title">🔢 SAT分数方差检验</div><p>n=86, s=110, 全国σ₀=124。$H_0: \sigma^2=124^2$ vs $H_1: \sigma^2 \neq 124^2$。</p>
+<p>$\chi^2 = (85 \times 110^2)/124^2 = 66.89$。临界值：$\chi^2_{0.025,85} \approx 61.39$, $\chi^2_{0.975,85} \approx 112.39$。</p>
+<p>$66.89 \in [61.39, 112.39]$——<strong>不拒绝H₀</strong>。新课程没有显著改变分数方差。</p></div>
+</div>
+
+<div class="section"><h2>7.6 置信区间</h2>
+
+<h3>均值μ的CI（σ未知）</h3>
+<div class="formula-box">$$\left[\bar{Y} - t_{\alpha/2,n-1} \cdot \frac{S}{\sqrt{n}},\quad \bar{Y} + t_{\alpha/2,n-1} \cdot \frac{S}{\sqrt{n}}\right]$$</div>
+
+<h3>方差σ²的CI</h3>
+<div class="formula-box">$$\left[\frac{(n-1)S^2}{\chi^2_{1-\alpha/2,n-1}},\quad \frac{(n-1)S^2}{\chi^2_{\alpha/2,n-1}}\right]$$</div>
+
+<div class="key-insight"><div class="ki-label">🔑 CI与HT的等价性</div><div class="ki-text">双侧T检验拒绝H₀ ⇔ μ₀不在(1-α)CI内。这个等价性对所有检验都成立，非常实用。</div></div>
+
+<div class="example-box"><div class="example-title">🦇 蝙蝠回声定位的95% CI</div><p>n=11, ȳ=48.4cm, s=18.1cm。$t_{0.025,10}=2.228$。</p>
+<p>CI = $48.4 \pm 2.228 \times 18.1/\sqrt{11} = 48.4 \pm 12.16 = \mathbf{[36.24, 60.56]}$ cm。</p></div>
+
+<div class="selfcheck-box"><div class="sc-question" onclick="this.nextElementSibling.classList.toggle('show')">🤔 为什么μ的CI用t分位数，而大样本时可以用z分位数？</div><div class="sc-answer"><p>因为$t_{\alpha/2,n-1} \to z_{\alpha/2}$当n→∞。n很小时t分位数显著大于z（反映S估计σ的不确定性），n>30后两者几乎一样。严谨做法始终用t分位数——它在大样本时自动接近z。</p></div></div>
+</div>
+
+<div class="chapter-summary"><h2>📋 本章总结</h2><div class="summary-grid">
+<div class="summary-item"><strong>T检验</strong><br>$T=(\bar{Y}-\mu_0)/(S/\sqrt{n}) \sim t_{n-1}$，替代Z检验（σ未知时）</div>
+<div class="summary-item"><strong>t分布由来</strong><br>$t_\nu = N(0,1)/\sqrt{\chi^2_\nu/\nu}$；Gosset(Student) 1908年发表</div>
+<div class="summary-item"><strong>t性质</strong><br>对称、厚尾、$\nu \to \infty$时→N(0,1)、$\nu>30$可用正态近似</div>
+<div class="summary-item"><strong>χ²检验</strong><br>$(n-1)S^2/\sigma^2_0 \sim \chi^2_{n-1}$；双侧需要两个不同临界值</div>
+<div class="summary-item"><strong>μ的CI</strong><br>$\bar{Y} \pm t_{\alpha/2,n-1} \cdot S/\sqrt{n}$</div>
+<div class="summary-item"><strong>σ²的CI</strong><br>$[(n-1)S^2/\chi^2_{1-\alpha/2}, (n-1)S^2/\chi^2_{\alpha/2}]$</div>
+<div class="summary-item"><strong>稳健性</strong><br>CLT+Slutsky→大样本下T≈N(0,1)，不依赖正态假设</div>
+<div class="summary-item"><strong>CI↔HT</strong><br>双侧检验拒绝H₀ ⇔ 参数值不在CI内</div>
+</div></div>
+
+<p style="text-align:center;margin:40px 0 20px;"><a href="ch6-hypothesis-testing.html" class="btn btn-outline">← 第6章</a>&nbsp;&nbsp;<a href="ch9-two-sample.html" class="btn btn-primary">第9章：双样本推断 →</a></p>
+</main>
+<button id="backToTop" class="back-to-top" title="回到顶部">↑</button><script src="js/app.js"></script>
+<div id="chatbot-toggle" class="chatbot-toggle" title="学习助手">💬</div>
+<div id="chatbot-panel" class="chatbot-panel"><div class="chatbot-header"><span>🤖 学习助手</span><button id="chatbot-close">✕</button></div><div id="chatbot-messages" class="chatbot-messages"></div><div id="chatbot-suggestions" class="chatbot-suggestions"></div><div class="chatbot-input-area"><input id="chatbot-input" type="text" placeholder="输入你的问题..." /><button id="chatbot-send">发送</button></div></div>
+<script src="js/chatbot.js"></script>
+</body></html>
